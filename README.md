@@ -6,6 +6,7 @@ Ansible collection for self-hosted AI applications. Galaxy name: `jacobpevans.ai
 
 | Role | Purpose |
 | --- | --- |
+| `jacobpevans.ai_apps.crawl4ai_docker` | Crawl4AI web crawling API from the upstream image via Docker Compose, with a forward proxy for all page fetches |
 | `jacobpevans.ai_apps.langgraph_docker` | Self-hosted, zero-cloud LangGraph on an LXC via Docker Compose: the open-source in-memory... |
 
 ## Install
