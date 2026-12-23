@@ -1,0 +1,9 @@
+---
+# Shortened copy of the deploying repository's inventory/group_vars/all/00-core.yml,
+# limited to the shared wait and execution budgets the render tests read. The role
+# derives dify_docker_workflow_max_execution_time from the tier-2 router budget, so
+# the derivation is kept here exactly as the deploying repository declares it.
+ai_router_request_timeout_seconds: 2400
+ai_tier_2_wait_timeout_seconds: 43200
+ai_tier_2_router_request_timeout_seconds: >-
+  {{ (ai_tier_2_wait_timeout_seconds | int) + (ai_router_request_timeout_seconds | int) }}
