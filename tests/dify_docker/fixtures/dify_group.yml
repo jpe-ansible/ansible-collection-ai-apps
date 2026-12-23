@@ -1,0 +1,6 @@
+---
+# Shortened copy of the deploying repository's inventory/group_vars/dify_group.yml,
+# limited to the value the console API base test reads. The role ships no default
+# for it: every Dify host declares it in its own inventory, from the published
+# container address and the web port the role derives from the tofu constants.
+dify_docker_console_api_base: "http://{{ container_ip }}:{{ dify_docker_web_port }}/console/api"
