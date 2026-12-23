@@ -11,8 +11,8 @@
 # the role prefix to satisfy ansible-lint's production profile.
 
 # Image tags — single source of truth, Renovate-trackable. Bump together.
-# 1.19.0 pins: api/web/agent backend/local sandbox 1.19.0, plugin daemon
-# 0.6.14-local; upstream still pins the code sandbox at 0.2.15.
+# API, web, agent backend and local sandbox carry one Dify version; the plugin
+# daemon and the code sandbox follow that release's own compose file.
 dify_docker_api_image: "langgenius/dify-api:1.21.0"
 dify_docker_web_image: "langgenius/dify-web:1.21.0"
 dify_docker_plugin_daemon_image: "langgenius/dify-plugin-daemon:0.6.18-local"

@@ -22,7 +22,7 @@
         is version(dify_docker_compose_min_version, '>=')
     fail_msg: >-
       Docker Compose {{ dify_docker_compose_min_version }} or later is required on
-      this host for Dify 1.19.0 (found
+      this host for this Dify release (found
       {{ dify_docker_compose_version.stdout | trim | default('none') }}).
       Upgrade the docker-compose-plugin before converging Dify.
     quiet: true
