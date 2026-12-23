@@ -7,7 +7,7 @@ galaxy_info:
     seed ReAct graph, plus a self-hosted Agent Chat UI built from source. No
     LangSmith key and no cloud egress; runs are traced to the homelab Cribl OTLP
     pipeline. Wired to the LiteLLM router for its model backend.
-  license: MIT
+  license: Apache-2.0
   min_ansible_version: "2.14"
   platforms:
     - name: Debian
