@@ -7,6 +7,7 @@ Ansible collection for self-hosted AI applications. Galaxy name: `jacobpevans.ai
 | Role | Purpose |
 | --- | --- |
 | `jacobpevans.ai_apps.crawl4ai_docker` | Crawl4AI web crawling API from the upstream image via Docker Compose, with a forward proxy for all page fetches |
+| `jacobpevans.ai_apps.dify_docker` | Self-hosted Dify via Docker Compose: apps, knowledge, agent sandbox and an egress proxy |
 | `jacobpevans.ai_apps.langgraph_docker` | Self-hosted, zero-cloud LangGraph on an LXC via Docker Compose: the open-source in-memory... |
 
 ## Install
@@ -23,6 +24,10 @@ collections:
   - name: https://github.com/jpe-ansible/homelab-contracts.git#/ansible/
     type: git
     version: v5
+  # Only `dify_docker` reads it.
+  - name: https://github.com/jpe-ansible/ansible-collection-llm-router.git
+    type: git
+    version: v0
 ```
 
 ## Use
