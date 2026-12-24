@@ -1,0 +1,22 @@
+# docs_index_docker
+
+Runs [Grounded Docs](https://github.com/arabold/docs-mcp-server), a searchable index of product documentation. Each
+product version has its own index, so a search for one version never returns another version's page.
+
+Agents connect to `http://<guest>:6280/mcp`. They can search and read, and cannot add or remove documentation.
+
+## Add a product or a version
+
+One entry in `docs_index_docker_products`:
+
+```yaml
+docs_index_docker_products:
+  - name: cribl-stream
+    versions: ["4.19", "4.20"]
+    url: https://docs.cribl.io/stream/{version}/
+```
+
+Then run the playbook with `--tags docs_index_scrape`. It indexes what is missing. The indexer runs inside the tunnel
+of [`vpn_exit_docker`](../vpn_exit_docker/README.md) and has no other network.
+
+The other variables are in [`meta/argument_specs.yml`](meta/argument_specs.yml).

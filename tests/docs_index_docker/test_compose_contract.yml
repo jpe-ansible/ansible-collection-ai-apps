@@ -1,0 +1,41 @@
+---
+- name: Verify that only the tunnel leads to the internet
+  hosts: localhost
+  gather_facts: false
+  vars_files:
+    - ../../roles/vpn_exit_docker/defaults/main.yml
+    - ../../roles/docs_index_docker/defaults/main.yml
+  vars:
+    ansible_managed: Ansible managed
+    _roles: "{{ playbook_dir }}/../../roles"
+  tasks:
+    - name: Render both Compose files
+      ansible.builtin.set_fact:
+        _vpn: "{{ lookup('ansible.builtin.template', _roles ~ '/vpn_exit_docker' ~ _compose) | from_yaml }}"
+        _docs: "{{ lookup('ansible.builtin.template', _roles ~ '/docs_index_docker' ~ _compose) | from_yaml }}"
+      vars:
+        _compose: /templates/docker-compose.yml.j2
+        vpn_exit_docker_address: 192.0.2.2/32,2001:db8::2/128
+        vpn_exit_docker_peer_endpoint: "198.51.100.7:51820"
+
+    - name: Assert the indexer has the tunnel's network and no other
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - _docs.services.indexer.network_mode == 'container:' ~ _vpn.services.vpn.container_name
+          - "'networks' not in _docs.services.indexer"
+          - _docs.services.indexer.profiles == ['index']
+
+    - name: Assert the server agents talk to cannot change the index
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - _docs.services.server.environment.DOCS_MCP_READ_ONLY == 'true'
+
+    - name: Assert the tunnel gets the IPv4 half of the address and both halves of the endpoint
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - _vpn.services.vpn.environment.WIREGUARD_ADDRESSES == '192.0.2.2/32'
+          - _vpn.services.vpn.environment.WIREGUARD_ENDPOINT_IP == '198.51.100.7'
+          - _vpn.services.vpn.environment.WIREGUARD_ENDPOINT_PORT == '51820'

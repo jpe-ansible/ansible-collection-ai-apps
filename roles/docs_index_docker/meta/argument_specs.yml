@@ -1,0 +1,55 @@
+---
+argument_specs:
+  main:
+    short_description: Serve a searchable index of product documentation over MCP
+    description: >-
+      Runs Grounded Docs through Docker Compose. The server is read-only. The indexer runs on request only, inside the
+      network of the tunnel from vpn_exit_docker. The tag docs_index_scrape indexes missing versions.
+    options:
+      docs_index_docker_image:
+        description: Grounded Docs image, pinned to a tag and a digest.
+        type: str
+      docs_index_docker_data_dir:
+        description: Folder of the Compose file and the index.
+        type: path
+        default: /opt/docs-index
+      docs_index_docker_port:
+        description: Port of the MCP server on the host; the path is /mcp.
+        type: int
+        default: 6280
+      docs_index_docker_memory_limit:
+        description: Memory limit of the server.
+        type: str
+        default: 512m
+      docs_index_docker_indexer_memory_limit:
+        description: Memory limit of an indexing run.
+        type: str
+        default: 1g
+      docs_index_docker_products:
+        description: Documentation sites to index.
+        type: list
+        elements: dict
+        default: []
+        options:
+          name:
+            description: Name an agent asks for, such as cribl-stream.
+            type: str
+            required: true
+          versions:
+            description: Versions to index, each into its own index.
+            type: list
+            elements: str
+            required: true
+          url:
+            description: Start page; {version} stands for the version.
+            type: str
+            required: true
+          refresh:
+            description: Whether a run also reads changed pages of these versions again.
+            type: bool
+            default: false
+          args:
+            description: More options of the scrape command.
+            type: list
+            elements: str
+            default: []

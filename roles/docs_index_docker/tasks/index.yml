@@ -1,0 +1,37 @@
+---
+- name: List the indexed versions
+  ansible.builtin.command:
+    argv: [docker, compose, exec, -T, server, node, dist/index.js, list, --output, json]
+    chdir: "{{ docs_index_docker_data_dir }}"
+  register: docs_index_docker_list
+  changed_when: false
+
+# An interrupted run leaves a version that is not `completed`; it is built again.
+- name: Index each version that is not complete
+  ansible.builtin.command:
+    argv: >-
+      {{ ['docker', 'compose', 'run', '--rm', 'indexer', 'scrape', item.0.name,
+          item.0.url | replace('{version}', item.1), '--version', item.1, '--replace', '--scrape-mode', 'fetch']
+         + item.0.args | default([]) }}
+    chdir: "{{ docs_index_docker_data_dir }}"
+  loop: "{{ docs_index_docker_products | subelements('versions') }}"
+  loop_control:
+    label: "{{ item.0.name }} {{ item.1 }}"
+  when: item.1 not in docs_index_docker_complete
+  changed_when: true
+  vars:
+    docs_index_docker_complete: >-
+      {{ docs_index_docker_list.stdout | from_json | selectattr('name', 'equalto', item.0.name)
+         | map(attribute='versions') | flatten | selectattr('status', 'equalto', 'completed')
+         | map(attribute='version') | list }}
+
+- name: Read changed pages again
+  ansible.builtin.command:
+    argv: [docker, compose, run, --rm, indexer, refresh, "{{ item.0.name }}", --version, "{{ item.1 }}"]
+    chdir: "{{ docs_index_docker_data_dir }}"
+  loop: >-
+    {{ docs_index_docker_products | selectattr('refresh', 'defined') | selectattr('refresh')
+       | subelements('versions') }}
+  loop_control:
+    label: "{{ item.0.name }} {{ item.1 }}"
+  changed_when: true
