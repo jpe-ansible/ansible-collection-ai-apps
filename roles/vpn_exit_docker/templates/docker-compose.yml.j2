@@ -1,0 +1,25 @@
+# {{ ansible_managed }}
+---
+services:
+  vpn:
+    image: {{ vpn_exit_docker_image }}
+    container_name: {{ vpn_exit_docker_container_name }}
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - "{{ vpn_exit_docker_proxy_port }}:8888"
+    environment:
+      VPN_SERVICE_PROVIDER: custom
+      VPN_TYPE: wireguard
+      WIREGUARD_PRIVATE_KEY: "${VPN_EXIT_PRIVATE_KEY:?VPN_EXIT_PRIVATE_KEY must be set}"
+      # The tunnel is IPv4 only, so the IPv6 half of the address is left out.
+      WIREGUARD_ADDRESSES: "{{ vpn_exit_docker_address.split(',')[0] | trim }}"
+      WIREGUARD_PUBLIC_KEY: "{{ vpn_exit_docker_peer_public_key }}"
+      WIREGUARD_ENDPOINT_IP: "{{ vpn_exit_docker_peer_endpoint.split(':')[0] }}"
+      WIREGUARD_ENDPOINT_PORT: "{{ vpn_exit_docker_peer_endpoint.split(':')[1] }}"
+      WIREGUARD_ALLOWED_IPS: 0.0.0.0/0
+      HTTPPROXY: "on"
+      FIREWALL_INPUT_PORTS: "8888"

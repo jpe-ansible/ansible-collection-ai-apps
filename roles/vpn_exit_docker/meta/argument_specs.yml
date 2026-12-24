@@ -1,0 +1,44 @@
+---
+argument_specs:
+  main:
+    short_description: Run a WireGuard tunnel in a container as the way out for page fetchers
+    description: >-
+      Runs Gluetun through Docker Compose. A container on the same guest joins the tunnel's network; a page fetcher
+      on another guest uses its HTTP proxy. While the tunnel is down, neither reaches the internet.
+    options:
+      vpn_exit_docker_image:
+        description: Gluetun image, pinned to a tag and a digest.
+        type: str
+      vpn_exit_docker_container_name:
+        description: Name of the container; other containers join its network by this name.
+        type: str
+        default: vpn-exit
+      vpn_exit_docker_data_dir:
+        description: Folder of the Compose file.
+        type: path
+        default: /opt/vpn-exit
+      vpn_exit_docker_proxy_port:
+        description: Port of the HTTP proxy on the host.
+        type: int
+        default: 8888
+      vpn_exit_docker_image_proxy_url:
+        description: Proxy the Docker daemon pulls images through; empty pulls directly.
+        type: str
+        default: ""
+      vpn_exit_docker_private_key:
+        description: Private key of the WireGuard login.
+        type: str
+        required: true
+        no_log: true
+      vpn_exit_docker_address:
+        description: Address of the tunnel's interface; only the IPv4 half is used.
+        type: str
+        required: true
+      vpn_exit_docker_peer_public_key:
+        description: Public key of the VPN server.
+        type: str
+        required: true
+      vpn_exit_docker_peer_endpoint:
+        description: Address of the VPN server as IPv4:port.
+        type: str
+        required: true
