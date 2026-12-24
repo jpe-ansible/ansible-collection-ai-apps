@@ -1,0 +1,91 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy the Crawl4AI crawling API as a single Docker Compose service
+    description: >-
+      Runs the upstream Crawl4AI image through Docker Compose: one read-only
+      container that keeps its working folders in memory, serves the crawling
+      API on a host port and reaches every page through the forward proxy. The
+      role renders the Compose file into the data directory and (re)deploys it
+      with the Docker Compose CLI.
+    options:
+      # --- Image and container -----------------------------------------------
+      crawl4ai_docker_image:
+        description: Docker image of the crawling API, pinned to a tag and a digest.
+        type: str
+        default: "unclecode/crawl4ai:0.9.6@sha256:4603d7c4d69769673dfa1214fa9abbcac2a874d4d9af07d784782af528b65c68"
+      crawl4ai_docker_container_name:
+        description: Name Docker gives the container.
+        type: str
+        default: crawl4ai
+      crawl4ai_docker_restart_policy:
+        description: Restart policy Docker applies to the container.
+        type: str
+        default: unless-stopped
+      # --- Deployment ----------------------------------------------------------
+      crawl4ai_docker_data_dir:
+        description: >-
+          Directory that holds the rendered Compose file; it is also the
+          Compose project directory.
+        type: path
+        default: /opt/crawl4ai
+      crawl4ai_docker_port:
+        description: >-
+          Host port published for the crawling API; the health check queries
+          it on the loopback address.
+        type: int
+        default: 11235
+      crawl4ai_docker_memory_limit:
+        description: Memory limit of the container, written to the Compose mem_limit field.
+        type: str
+        default: 4g
+      crawl4ai_docker_pids_limit:
+        description: >-
+          Maximum number of processes the container may hold, written to the
+          Compose pids_limit field.
+        type: int
+        default: 512
+      crawl4ai_docker_uid:
+        description: User id that owns the in-memory folders mounted as tmpfs.
+        type: int
+        default: 999
+      crawl4ai_docker_gid:
+        description: Group id that owns the in-memory folders mounted as tmpfs.
+        type: int
+        default: 999
+      crawl4ai_docker_tmpfs_paths:
+        description: Folders mounted in memory as tmpfs on every container start.
+        type: list
+        elements: str
+        default:
+          - /tmp
+          - /var/lib/redis
+          - /var/lib/crawl4ai/outputs
+          - /home/appuser/.crawl4ai
+          - /home/appuser/.cache/url_seeder
+          - /home/appuser/.gunicorn
+      # --- Access and proxy ------------------------------------------------------
+      crawl4ai_docker_api_token:
+        description: >-
+          Token callers send to the crawling API, taken from the
+          crawl4ai_api_token entry of the bao_apps_secrets dictionary and
+          falling back to the CRAWL4AI_API_TOKEN environment variable. The
+          role stops when both sources are empty.
+        type: str
+        no_log: true
+      crawl4ai_docker_proxy_host:
+        description: >-
+          Address of the forward proxy, taken from the first container_ip
+          inventory address among the hosts of the squid_group group.
+        type: str
+      crawl4ai_docker_proxy_port:
+        description: >-
+          Port of the forward proxy, taken from the squid_proxy entry of the
+          service ports of the infrastructure inventory.
+        type: int
+      crawl4ai_docker_proxy_url:
+        description: >-
+          Proxy URL handed to the container for page fetches and to the Docker
+          daemon for image pulls, composed from the proxy host and port
+          variables.
+        type: str

@@ -53,7 +53,6 @@ langgraph_docker_restart_policy: unless-stopped
 # --- Public FQDNs (Traefik wildcard cert) --------------------------------------
 langgraph_docker_subdomain: >-
   {{ lookup('env', 'PROXMOX_SUBDOMAIN') or undef('PROXMOX_SUBDOMAIN required') }}
-langgraph_docker_api_fqdn: "langgraph.{{ langgraph_docker_subdomain }}"
 langgraph_docker_chat_ui_fqdn: "langgraph-chat.{{ langgraph_docker_subdomain }}"
 
 # --- Ports (DRY from tofu pipeline_constants; no literals) ----------------------
