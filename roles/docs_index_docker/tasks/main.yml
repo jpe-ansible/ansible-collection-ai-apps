@@ -26,4 +26,4 @@
 
 - name: Index the versions that are missing
   ansible.builtin.include_tasks: index.yml
-  tags: [never, docs_index_scrape]
+  when: "'docs_index_scrape' in ansible_run_tags"

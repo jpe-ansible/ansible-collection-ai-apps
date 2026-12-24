@@ -16,7 +16,7 @@ docs_index_docker_products:
     url: https://docs.cribl.io/stream/{version}/
 ```
 
-Then run the playbook with `--tags docs_index_scrape`. It indexes what is missing. The indexer runs inside the tunnel
+Then add `docs_index_scrape` to the tags of a run. That run indexes what is missing; no other run fetches a page. The indexer runs inside the tunnel
 of [`vpn_exit_docker`](../vpn_exit_docker/README.md) and has no other network.
 
 The other variables are in [`meta/argument_specs.yml`](meta/argument_specs.yml).
