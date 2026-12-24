@@ -49,7 +49,7 @@ argument_specs:
             type: bool
             default: false
           args:
-            description: More options of the scrape command.
+            description: More options of the scrape command; {version} stands for the version.
             type: list
             elements: str
             default: []

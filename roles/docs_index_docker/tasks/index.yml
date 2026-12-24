@@ -12,7 +12,7 @@
     argv: >-
       {{ ['docker', 'compose', 'run', '--rm', 'indexer', 'scrape', item.0.name,
           item.0.url | replace('{version}', item.1), '--version', item.1, '--replace', '--scrape-mode', 'fetch']
-         + item.0.args | default([]) }}
+         + item.0.args | default([]) | map('replace', '{version}', item.1) | list }}
     chdir: "{{ docs_index_docker_data_dir }}"
   loop: "{{ docs_index_docker_products | subelements('versions') }}"
   loop_control:

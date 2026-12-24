@@ -11,5 +11,5 @@ docs_index_docker_indexer_memory_limit: 1g
 #   versions  the versions to index
 #   url       the start page; {version} stands for the version
 #   refresh   true reads changed pages again on a refresh run, for a version that still changes
-#   args      more options of the scrape command
+#   args      more options of the scrape command; {version} works here too
 docs_index_docker_products: []
