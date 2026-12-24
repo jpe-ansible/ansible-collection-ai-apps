@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.1.0...v0.2.0) (2026-12-24)
+
+
+### Features
+
+* describe the arguments of crawl4ai_docker and langgraph_docker ([#8](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/8)) ([4e53155](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/4e531554e01a8b297313198cf07c9bcb323bae85))
+
 ## 0.1.0 (2026-12-24)
 
 
