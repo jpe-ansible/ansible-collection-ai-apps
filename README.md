@@ -1,0 +1,38 @@
+# ansible-collection-ai-apps
+
+Ansible collection for self-hosted AI applications. Galaxy name: `jacobpevans.ai_apps`.
+
+## Roles
+
+| Role | Purpose |
+| --- | --- |
+| `jacobpevans.ai_apps.crawl4ai_docker` | Crawl4AI web crawling API from the upstream image via Docker Compose, with a forward proxy for all page fetches |
+| `jacobpevans.ai_apps.langgraph_docker` | Self-hosted, zero-cloud LangGraph on an LXC via Docker Compose: the open-source in-memory... |
+
+## Install
+
+```yaml
+collections:
+  - name: https://github.com/jpe-ansible/ansible-collection-ai-apps.git
+    type: git
+    version: v0
+  # Not on Galaxy, so galaxy.yml cannot list them. Install them beside this collection.
+  - name: https://github.com/jpe-ansible/ansible-collection-platform.git
+    type: git
+    version: v0
+  - name: https://github.com/jpe-ansible/homelab-contracts.git#/ansible/
+    type: git
+    version: v5
+```
+
+## Use
+
+```yaml
+- hosts: all
+  roles:
+    - role: jacobpevans.ai_apps.langgraph_docker
+```
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE).

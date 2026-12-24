@@ -1,0 +1,5 @@
+# Whole RFC 1918 blocks in access lists, not addresses in use.
+roles/dify_docker/templates/squid.conf.j2:dryvist-rfc1918-nondoc:25
+roles/dify_docker/templates/squid.conf.j2:dryvist-rfc1918-nondoc:26
+roles/dify_docker/templates/squid.conf.j2:dryvist-rfc1918-nondoc:32
+roles/dify_docker/templates/squid.conf.j2:dryvist-rfc1918-nondoc:35
