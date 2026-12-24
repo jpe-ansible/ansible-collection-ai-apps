@@ -26,11 +26,13 @@
           - "'networks' not in _docs.services.indexer"
           - _docs.services.indexer.profiles == ['index']
 
-    - name: Assert the server agents talk to cannot change the index
+    - name: Assert the server agents talk to cannot change the index or fetch a page
       ansible.builtin.assert:
         quiet: true
         that:
           - _docs.services.server.environment.DOCS_MCP_READ_ONLY == 'true'
+          - _docs.services.server.environment.DOCS_MCP_SCRAPER_SECURITY_NETWORK_MODE == 'allowlist'
+          - "'DOCS_MCP_SCRAPER_SECURITY_NETWORK_ALLOWED_HOSTS' not in _docs.services.server.environment"
 
     - name: Assert the tunnel gets the IPv4 half of the address and both halves of the endpoint
       ansible.builtin.assert:

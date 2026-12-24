@@ -25,6 +25,9 @@ services:
     environment:
       DOCS_MCP_TELEMETRY: "false"
       DOCS_MCP_READ_ONLY: "true"
+      # An allowlist with no entry: the server's fetch tool reaches no site and no file.
+      DOCS_MCP_SCRAPER_SECURITY_NETWORK_MODE: allowlist
+      DOCS_MCP_SCRAPER_SECURITY_FILE_ACCESS_MODE: disabled
 
   # Runs only by hand or on a schedule. It has the tunnel's network and no other,
   # so it can fetch nothing while the tunnel is down.
