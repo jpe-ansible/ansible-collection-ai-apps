@@ -1,0 +1,149 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy a self-hosted LangGraph server and chat UI with Docker Compose
+    description: >-
+      Builds two images on the host and runs them with Docker Compose: an
+      in-memory LangGraph dev server that serves a seed ReAct graph, and a
+      chat UI built from a pinned upstream clone. No cloud services are used;
+      the model backend is a shared router and runs are traced to a local
+      OpenTelemetry collector.
+    options:
+      # --- Pins ------------------------------------------------------------------
+      langgraph_docker_python_image:
+        description: Base image of the server image, pinned to a tag and a digest.
+        type: str
+        default: "python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+      langgraph_docker_node_image:
+        description: Base image of the chat UI image, pinned to a tag and a digest.
+        type: str
+        default: "node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5"
+      langgraph_docker_cli_version:
+        description: Version pin of the in-memory LangGraph CLI server installed in the server image.
+        type: str
+        default: "0.5.2"
+      langgraph_docker_langgraph_version:
+        description: Version pin of the LangGraph package installed in the server image.
+        type: str
+        default: "1.3.4"
+      langgraph_docker_langchain_openai_version:
+        description: Version pin of the LangChain OpenAI client installed in the server image.
+        type: str
+        default: "1.8.10"
+      langgraph_docker_openllmetry_version:
+        description: >-
+          Version pin of the OpenTelemetry instrumentation for LangChain
+          installed in the server image.
+        type: str
+        default: "0.64.1"
+      langgraph_docker_chat_ui_repo:
+        description: Git repository cloned at the pinned commit as the source of the chat UI.
+        type: str
+        default: "https://github.com/langchain-ai/agent-chat-ui.git"
+      langgraph_docker_chat_ui_ref:
+        description: Exact commit of the chat UI repository that the clone checks out.
+        type: str
+        default: 1cbd509d387b1e9602a80f05e638058b7543d7cc
+      langgraph_docker_chat_ui_pnpm_version:
+        description: Version pin of the pnpm package manager installed in the chat UI image.
+        type: str
+        default: "12.30.0"
+      langgraph_docker_prompts_ref:
+        description: Tag of the prompt catalog the system prompt is read from.
+        type: str
+        default: v1
+      langgraph_docker_prompts_flake_ref:
+        description: >-
+          Flake reference of the prompt catalog, composed from the prompts ref
+          variable; the controller builds it before the seed graph is rendered
+          and the role reads the prompt file from its output.
+        type: str
+      langgraph_docker_prompt_file:
+        description: File name of the system prompt read from the built prompt catalog.
+        type: str
+        default: langgraph-homelab-assistant.md
+      # --- Paths -------------------------------------------------------------------
+      langgraph_docker_data_dir:
+        description: Directory that holds the two build contexts and the rendered Compose file.
+        type: path
+        default: /opt/langgraph
+      langgraph_docker_graph_dir:
+        description: >-
+          Build context of the seed graph, derived by appending graph to the
+          data directory.
+        type: path
+      langgraph_docker_chat_ui_dir:
+        description: >-
+          Clone directory of the chat UI and its build context, derived by
+          appending agent-chat-ui to the data directory.
+        type: path
+      # --- Compose services ---------------------------------------------------------
+      langgraph_docker_api_service:
+        description: Name of the server service in the Compose file.
+        type: str
+        default: langgraph-api
+      langgraph_docker_chat_ui_service:
+        description: Name of the chat UI service in the Compose file.
+        type: str
+        default: agent-chat-ui
+      langgraph_docker_restart_policy:
+        description: Restart policy Docker applies to both services.
+        type: str
+        default: unless-stopped
+      # --- Public hostnames ----------------------------------------------------------
+      langgraph_docker_subdomain:
+        description: >-
+          Base domain of the public hostnames, taken from the
+          PROXMOX_SUBDOMAIN environment variable; the role stops when the
+          variable is unset.
+        type: str
+      langgraph_docker_chat_ui_fqdn:
+        description: >-
+          Public hostname of the chat UI, composed from the subdomain
+          variable; the chat UI build passes it as the browser-side API
+          address.
+        type: str
+      # --- Ports ----------------------------------------------------------------------
+      langgraph_docker_api_port:
+        description: >-
+          Host port published for the server, taken from the service ports of
+          the infrastructure inventory for the local host.
+        type: int
+      langgraph_docker_chat_ui_port:
+        description: >-
+          Host port published for the chat UI, taken from the service ports of
+          the infrastructure inventory for the local host.
+        type: int
+      # --- Assistant and model backend ------------------------------------------------
+      langgraph_docker_assistant_id:
+        description: >-
+          Identifier of the seed assistant graph registered on the server; the
+          chat UI build and the post-deploy check both use it.
+        type: str
+        default: agent
+      langgraph_docker_llm_base_url:
+        description: >-
+          Base URL of the model backend the seed agent calls, taken from the
+          ai_orchestration_ollama_base_url inventory variable.
+        type: str
+      langgraph_docker_llm_api_key:
+        description: >-
+          API key for the model backend, taken from the langgraph_llm_router_key
+          entry of the bao_apps_secrets dictionary; the role stops when the
+          entry is missing.
+        type: str
+        no_log: true
+      langgraph_docker_model:
+        description: Model name the seed agent uses for completions.
+        type: str
+        default: gpt-oss-120b
+      # --- Tracing ----------------------------------------------------------------------
+      langgraph_docker_otel_endpoint:
+        description: >-
+          Base URL of the trace collector that receives spans over OTLP/HTTP,
+          taken from the ai_orchestration_otel_endpoint inventory variable.
+        type: str
+      langgraph_docker_otel_service_name:
+        description: Service name reported on the traces exported by the stack.
+        type: str
+        default: langgraph
