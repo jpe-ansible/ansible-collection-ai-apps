@@ -25,7 +25,7 @@ def test_compose_renders_upstream_single_container_contract() -> None:
     )
 
 
-def test_disabled_gate_skips_every_role_task_without_a_secret_key() -> None:
+def test_disabled_gate_skips_every_role_task_without_a_secret_key(tmp_path: Path) -> None:
     subprocess.run(
         [
             "ansible-playbook",
@@ -34,6 +34,8 @@ def test_disabled_gate_skips_every_role_task_without_a_secret_key() -> None:
             "localhost,",
             "-c",
             "local",
+            "-e",
+            f"searxng_docker_data_dir={tmp_path / 'searxng'}",
         ],
         cwd=REPO_ROOT,
         check=True,
