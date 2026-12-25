@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.2.0...v0.3.0) (2026-12-25)
+
+
+### Features
+
+* **docs_index_docker:** serve product documentation by exact version ([#11](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/11)) ([a6e2b67](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/a6e2b67e6bea08f967343ee9ec82ed9a26e3b872))
+
 ## [0.2.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.1.0...v0.2.0) (2026-12-24)
 
 
