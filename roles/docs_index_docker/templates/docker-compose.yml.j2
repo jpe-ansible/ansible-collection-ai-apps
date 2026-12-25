@@ -29,7 +29,7 @@ services:
       DOCS_MCP_SCRAPER_SECURITY_NETWORK_MODE: allowlist
       DOCS_MCP_SCRAPER_SECURITY_FILE_ACCESS_MODE: disabled
 
-  # Runs only by hand or on a schedule. It has the tunnel's network and no other,
+  # Writes the index that the server reads. Runs only by hand or on a schedule. It has the tunnel's network and no other,
   # so it can fetch nothing while the tunnel is down.
   indexer:
     <<: *common

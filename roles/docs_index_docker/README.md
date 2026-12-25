@@ -3,7 +3,8 @@
 Runs [Grounded Docs](https://github.com/arabold/docs-mcp-server), a searchable index of product documentation. Each
 product version has its own index, so a search for one version never returns another version's page.
 
-Agents connect to `http://<guest>:6280/mcp`. They can search and read. They cannot add or remove documentation, and the server fetches no page for them.
+Agents connect to `http://<guest>:<port>/mcp`; the port is `docs_index_docker_port`. They can search and read. They cannot add or remove
+documentation, and the server fetches no page for them.
 
 ## Usage
 
