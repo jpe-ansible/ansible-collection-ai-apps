@@ -24,7 +24,7 @@
     dest: "{{ vpn_exit_docker_data_dir }}/docker-compose.yml"
     owner: root
     group: root
-    mode: "0644"
+    mode: "0600"
 
 - name: Start the tunnel and wait until it is healthy
   community.docker.docker_compose_v2:
