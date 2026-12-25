@@ -5,9 +5,9 @@ product version has its own index, so a search for one version never returns ano
 
 Agents connect to `http://<guest>:6280/mcp`. They can search and read. They cannot add or remove documentation, and the server fetches no page for them.
 
-## Add a product or a version
+## Usage
 
-One entry in `docs_index_docker_products`:
+One entry in `docs_index_docker_products` adds a product or a version:
 
 ```yaml
 docs_index_docker_products:
@@ -19,10 +19,11 @@ docs_index_docker_products:
 Then add `docs_index_scrape` to the tags of a run. That run starts the indexer, which works through the missing versions in the background; no other
 run fetches a page. The indexer runs inside the tunnel of [`vpn_exit_docker`](../vpn_exit_docker/README.md) and has no other network.
 
-This shows how far it is. A version is ready when its status is `completed`; a run with the tag builds every other version again.
+This shows how far it is, run in the directory set by `docs_index_docker_data_dir`. A version is ready when its status is `completed`; a run with the
+tag builds every other version again.
 
 ```bash
-cd /opt/docs-index && docker compose exec server node dist/index.js list
+docker compose exec server node dist/index.js list
 ```
 
 The other variables are in [`meta/argument_specs.yml`](meta/argument_specs.yml).
