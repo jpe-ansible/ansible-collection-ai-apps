@@ -4,3 +4,4 @@
     project_src: "{{ searxng_docker_data_dir }}"
     state: present
     recreate: always
+  no_log: true

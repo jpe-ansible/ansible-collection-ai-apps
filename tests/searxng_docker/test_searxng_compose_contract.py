@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import os
 import subprocess
 from pathlib import Path
 
@@ -25,13 +24,11 @@ def test_compose_renders_upstream_single_container_contract() -> None:
             "local",
         ],
         cwd=REPO_ROOT,
-        env={**os.environ, "SEARXNG_SECRET_KEY": "searxng-env-test-key"},
         check=True,
     )
 
 
 def test_disabled_gate_skips_every_role_task_without_a_secret_key() -> None:
-    env = {key: value for key, value in os.environ.items() if key != "SEARXNG_SECRET_KEY"}
     subprocess.run(
         [
             "ansible-playbook",
@@ -42,13 +39,11 @@ def test_disabled_gate_skips_every_role_task_without_a_secret_key() -> None:
             "local",
         ],
         cwd=REPO_ROOT,
-        env=env,
         check=True,
     )
 
 
 def test_enabled_role_fails_without_a_secret_key() -> None:
-    env = {key: value for key, value in os.environ.items() if key != "SEARXNG_SECRET_KEY"}
     result = subprocess.run(
         [
             "ansible-playbook",
@@ -59,7 +54,6 @@ def test_enabled_role_fails_without_a_secret_key() -> None:
             "local",
         ],
         cwd=REPO_ROOT,
-        env=env,
         capture_output=True,
         text=True,
         check=False,
@@ -67,11 +61,11 @@ def test_enabled_role_fails_without_a_secret_key() -> None:
     assert result.returncode != 0, "the enabled role must fail while the secret key is unset"
     assert (
         "searxng_docker_secret_key must be supplied by "
-        "bao_apps_secrets.searxng_secret_key or SEARXNG_SECRET_KEY." in result.stdout
+        "bao_apps_secrets.searxng_secret_key." in result.stdout
     )
 
 
-def test_secret_key_prefers_bao_and_falls_back_to_the_environment() -> None:
+def test_defaults_and_gate_contract() -> None:
     defaults = yaml.safe_load((ROLE_ROOT / "defaults" / "main.yml").read_text(encoding="utf-8"))
     tasks = yaml.safe_load((ROLE_ROOT / "tasks" / "main.yml").read_text(encoding="utf-8"))
 
@@ -86,10 +80,6 @@ def test_secret_key_prefers_bao_and_falls_back_to_the_environment() -> None:
         "stackoverflow",
         "arxiv",
     ]
-    assert " ".join(defaults["searxng_docker_secret_key"].split()) == (
-        "{{ (bao_apps_secrets | default({})).searxng_secret_key "
-        "| default(lookup('env', 'SEARXNG_SECRET_KEY'), true) }}"
-    )
     assert all(
         "searxng_docker_enabled | bool" in task["when"] for task in tasks
     )

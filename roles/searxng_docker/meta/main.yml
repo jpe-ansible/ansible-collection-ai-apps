@@ -20,7 +20,7 @@ dependencies:
   - role: jacobpevans.platform.docker_engine
     docker_engine_configure_daemon_json: true
     docker_engine_proxy_url: "{{ searxng_docker_proxy_url }}"
-    when: searxng_docker_enabled | default(false) | bool
+    when: searxng_docker_enabled | bool
 
 collections:
   - community.docker

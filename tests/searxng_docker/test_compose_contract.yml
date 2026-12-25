@@ -5,6 +5,8 @@
   vars_files:
     - ../../roles/searxng_docker/defaults/main.yml
   vars:
+    bao_apps_secrets:
+      searxng_secret_key: searxng-openbao-test-key
     tofu_data:
       constants:
         service_ports:
@@ -22,30 +24,6 @@
         name: proxy-guest
         groups: squid_group
         container_ip: 192.0.2.10
-
-    - name: Assert the OpenBao secret key takes precedence over the environment fallback
-      ansible.builtin.assert:
-        quiet: true
-        that:
-          - searxng_docker_secret_key == 'searxng-openbao-test-key'
-      vars:
-        bao_apps_secrets:
-          searxng_secret_key: searxng-openbao-test-key
-
-    - name: Assert an empty OpenBao key uses the environment fallback
-      ansible.builtin.assert:
-        quiet: true
-        that:
-          - searxng_docker_secret_key == 'searxng-env-test-key'
-      vars:
-        bao_apps_secrets:
-          searxng_secret_key: ""
-
-    - name: Assert an undefined OpenBao domain uses the environment fallback
-      ansible.builtin.assert:
-        quiet: true
-        that:
-          - searxng_docker_secret_key == 'searxng-env-test-key'
 
     - name: Render the Compose document
       ansible.builtin.set_fact:
@@ -104,5 +82,5 @@
           - not (_settings_rendered.server.limiter | bool)
           - _settings_rendered.server.image_proxy is defined
           - not (_settings_rendered.server.image_proxy | bool)
-          - _settings_rendered.server.secret_key == searxng_docker_secret_key
+          - _settings_rendered.server.secret_key == 'searxng-openbao-test-key'
           - "_settings_rendered.outgoing.proxies == {'all://': ['http://192.0.2.10:3128']}"

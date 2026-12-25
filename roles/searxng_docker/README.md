@@ -13,8 +13,7 @@ Agents query `/search?q=<query>&format=json`. Every engine request leaves throug
 
 `jacobpevans.platform.docker_engine` installs Docker first and pulls images through the same proxy.
 
-SearXNG's limiter is off: it answers 429 to any client whose `Accept` header lacks `text/html`, which is every JSON
-client. The play checks `/healthz` after the container has started.
+SearXNG's limiter is off. The play checks `/healthz` after the container has started.
 
 ## Variables
 
@@ -30,7 +29,7 @@ client. The play checks `/healthz` after the container has started.
 | `searxng_docker_pids_limit` | `256` | Process limit |
 | `searxng_docker_uid` | `977` | Owner of `settings.yml`, the user of the image |
 | `searxng_docker_engines_keep_only` | six engines | Engines to query; all others are dropped |
-| `searxng_docker_secret_key` | `bao_apps_secrets.searxng_secret_key`, else the environment variable `SEARXNG_SECRET_KEY` | Secret key of the server; required |
+| `searxng_docker_secret_key` | `bao_apps_secrets.searxng_secret_key` | Secret key of the server; required |
 | `searxng_docker_proxy_host` | first `container_ip` in `squid_group` | Address of the proxy |
 | `searxng_docker_proxy_port` | `tofu_data.constants.service_ports.squid_proxy` | Port of the proxy |
 | `searxng_docker_proxy_url` | from host and port | Proxy for engine requests and image pulls |

@@ -5,7 +5,7 @@
       - searxng_docker_secret_key | length > 0
     fail_msg: >-
       searxng_docker_secret_key must be supplied by
-      bao_apps_secrets.searxng_secret_key or SEARXNG_SECRET_KEY.
+      bao_apps_secrets.searxng_secret_key.
     quiet: true
   when: searxng_docker_enabled | bool
 
