@@ -1,0 +1,94 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy the SearXNG web search API as a single Docker Compose service
+    description: >-
+      Runs the upstream SearXNG image through Docker Compose: one container
+      that serves search results as JSON on a host port and reaches every
+      search engine through the forward proxy. The role renders the settings
+      and the Compose file into the data directory and (re)deploys them with
+      the Docker Compose CLI.
+    options:
+      searxng_docker_enabled:
+        description: Whether the role does anything; false skips every task.
+        type: bool
+        default: true
+      # --- Image and container -----------------------------------------------
+      searxng_docker_image:
+        description: Docker image of the search API, pinned to a tag and a digest.
+        type: str
+        default: >-
+          ghcr.io/searxng/searxng:2026.12.12-24d2ed53d@sha256:2c7656ab9a5f6d50783c9345174d126c070de859ac784045b603b90db7effcd0
+      searxng_docker_container_name:
+        description: Name Docker gives the container.
+        type: str
+        default: searxng
+      searxng_docker_restart_policy:
+        description: Restart policy Docker applies to the container.
+        type: str
+        default: unless-stopped
+      # --- Deployment ----------------------------------------------------------
+      searxng_docker_data_dir:
+        description: >-
+          Directory that holds the rendered settings and Compose file; it is
+          also the Compose project directory.
+        type: path
+        default: /opt/searxng
+      searxng_docker_port:
+        description: >-
+          Host port published for the search API; the health check queries it
+          on the loopback address.
+        type: int
+        default: 8080
+      searxng_docker_memory_limit:
+        description: Memory limit of the container, written to the Compose mem_limit field.
+        type: str
+        default: 1g
+      searxng_docker_pids_limit:
+        description: >-
+          Maximum number of processes the container may hold, written to the
+          Compose pids_limit field.
+        type: int
+        default: 256
+      searxng_docker_uid:
+        description: >-
+          User and group id that owns the settings file; the upstream image
+          runs SearXNG as this user.
+        type: int
+        default: 977
+      searxng_docker_engines_keep_only:
+        description: Search engines SearXNG queries; every other upstream engine is dropped.
+        type: list
+        elements: str
+        default:
+          - duckduckgo
+          - brave
+          - wikipedia
+          - github
+          - stackoverflow
+          - arxiv
+      # --- Access and proxy ------------------------------------------------------
+      searxng_docker_secret_key:
+        description: >-
+          Secret key of the SearXNG server, taken from the searxng_secret_key
+          entry of the bao_apps_secrets dictionary and falling back to the
+          SEARXNG_SECRET_KEY environment variable. The enabled role stops when
+          both sources are empty.
+        type: str
+        no_log: true
+      searxng_docker_proxy_host:
+        description: >-
+          Address of the forward proxy, taken from the first container_ip
+          inventory address among the hosts of the squid_group group.
+        type: str
+      searxng_docker_proxy_port:
+        description: >-
+          Port of the forward proxy, taken from the squid_proxy entry of the
+          service ports of the infrastructure inventory.
+        type: int
+      searxng_docker_proxy_url:
+        description: >-
+          Proxy URL handed to SearXNG for engine requests and to the Docker
+          daemon for image pulls, composed from the proxy host and port
+          variables.
+        type: str
