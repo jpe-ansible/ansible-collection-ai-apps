@@ -1,0 +1,28 @@
+---
+- name: List the indexed versions
+  ansible.builtin.command:
+    argv: [docker, compose, exec, -T, server, node, dist/index.js, list, --output, json]
+    chdir: "{{ docs_index_docker_data_dir }}"
+  register: docs_index_docker_list
+  changed_when: false
+
+# One large site can take longer than a deployment may, so the work goes on in the guest after the run.
+# The name lets only one such container run at a time.
+- name: Index the missing versions in the background
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - run
+      - --detach
+      - --rm
+      - --name
+      - docs-index-indexer
+      - --entrypoint
+      - sh
+      - indexer
+      - -c
+      - "{{ docs_index_docker_jobs }}"
+    chdir: "{{ docs_index_docker_data_dir }}"
+  when: docs_index_docker_jobs is truthy
+  changed_when: true

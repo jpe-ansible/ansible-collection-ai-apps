@@ -1,0 +1,22 @@
+---
+galaxy_info:
+  author: Jacob Evans
+  description: >-
+    Searchable index of product documentation, one index for each product version, served over MCP.
+  license: Apache-2.0
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+  galaxy_tags:
+    - docker
+    - documentation
+    - mcp
+
+dependencies:
+  # The indexer has no network of its own; it uses the tunnel's.
+  - role: jacobpevans.ai_apps.vpn_exit_docker
+
+collections:
+  - community.docker

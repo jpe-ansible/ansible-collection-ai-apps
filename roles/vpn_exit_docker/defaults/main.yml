@@ -1,0 +1,17 @@
+---
+vpn_exit_docker_image: >-
+  ghcr.io/qdm12/gluetun:v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
+vpn_exit_docker_container_name: vpn-exit
+vpn_exit_docker_data_dir: /opt/vpn-exit
+
+# Page fetchers on other guests use the tunnel through this HTTP proxy.
+vpn_exit_docker_proxy_port: 8888
+
+# Proxy for image pulls; empty pulls directly.
+vpn_exit_docker_image_proxy_url: ""
+
+# The WireGuard login. The endpoint is a literal IPv4 address and port, because Gluetun takes no host name.
+vpn_exit_docker_private_key: ""
+vpn_exit_docker_address: ""
+vpn_exit_docker_peer_public_key: ""
+vpn_exit_docker_peer_endpoint: ""

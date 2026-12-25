@@ -1,0 +1,15 @@
+---
+docs_index_docker_image: >-
+  ghcr.io/arabold/docs-mcp-server:3.7.1@sha256:1c604dd74eadb4b41af6752b719ae9e14d435d404bc1bd4c07386f53ecdcb8d6
+docs_index_docker_data_dir: /opt/docs-index
+docs_index_docker_port: 6280
+docs_index_docker_memory_limit: 512m
+docs_index_docker_indexer_memory_limit: 1g
+
+# One entry for each documentation site:
+#   name      what an agent asks for, such as cribl-stream
+#   versions  the versions to index
+#   url       the start page; {version} stands for the version
+#   refresh   true reads changed pages again on a refresh run, for a version that still changes
+#   args      more options of the scrape command; {version} works here too
+docs_index_docker_products: []

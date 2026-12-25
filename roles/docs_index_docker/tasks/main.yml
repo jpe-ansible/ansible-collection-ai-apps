@@ -1,0 +1,36 @@
+---
+- name: Create the index's directories
+  ansible.builtin.file:
+    path: "{{ docs_index_docker_data_dir }}/{{ item }}"
+    state: directory
+    # The image's `node` user owns the index.
+    owner: "1000"
+    group: "1000"
+    mode: "0755"
+  loop:
+    - ""
+    - data
+
+- name: Deploy the index's Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ docs_index_docker_data_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: "0644"
+
+# The read-only server does not start without a database. `list` creates an empty one and fetches nothing.
+- name: Create the empty index
+  ansible.builtin.command:
+    argv: [docker, compose, run, --rm, -T, server, list]
+    chdir: "{{ docs_index_docker_data_dir }}"
+    creates: "{{ docs_index_docker_data_dir }}/data/documents.db"
+
+- name: Start the read-only server
+  community.docker.docker_compose_v2:
+    project_src: "{{ docs_index_docker_data_dir }}"
+    state: present
+
+- name: Index the versions that are missing
+  ansible.builtin.include_tasks: index.yml
+  when: "'docs_index_scrape' in ansible_run_tags"
