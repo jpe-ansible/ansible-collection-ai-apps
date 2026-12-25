@@ -1,0 +1,20 @@
+---
+# One line of index commands: a version that is not `completed` is built, a complete one with `refresh` is read again.
+# An interrupted run leaves a version that is not `completed`.
+docs_index_docker_jobs: >-
+  {%- set jobs = [] -%}
+  {%- for product, version in docs_index_docker_products | subelements('versions') -%}
+  {%- set complete = docs_index_docker_list.stdout | from_json | selectattr('name', 'equalto', product.name)
+      | map(attribute='versions') | flatten | selectattr('status', 'equalto', 'completed')
+      | map(attribute='version') | list -%}
+  {%- if version not in complete -%}
+  {%- set _ = jobs.append(['scrape', product.name, product.url | replace('{version}', version), '--version', version,
+      '--replace', '--scrape-mode', 'fetch']
+      + product.args | default([]) | map('replace', '{version}', version) | list) -%}
+  {%- elif product.refresh | default(false) -%}
+  {%- set _ = jobs.append(['refresh', product.name, '--version', version]) -%}
+  {%- endif -%}
+  {%- endfor -%}
+  {%- for job in jobs -%}
+  node dist/index.js {{ job | map('quote') | join(' ') }}{{ '' if loop.last else '; ' }}
+  {%- endfor -%}

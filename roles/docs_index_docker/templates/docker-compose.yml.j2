@@ -1,0 +1,40 @@
+# {{ ansible_managed }}
+---
+x-common: &common
+  image: {{ docs_index_docker_image }}
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /tmp
+    - /config
+  volumes:
+    - {{ docs_index_docker_data_dir }}/data:/data
+
+services:
+  # Agents talk to this one. Read-only mode has no tool that adds or removes documentation.
+  server:
+    <<: *common
+    command: [mcp]
+    restart: unless-stopped
+    mem_limit: {{ docs_index_docker_memory_limit }}
+    ports:
+      - "{{ docs_index_docker_port }}:6280"
+    environment:
+      DOCS_MCP_TELEMETRY: "false"
+      DOCS_MCP_READ_ONLY: "true"
+      # An allowlist with no entry: the server's fetch tool reaches no site and no file.
+      DOCS_MCP_SCRAPER_SECURITY_NETWORK_MODE: allowlist
+      DOCS_MCP_SCRAPER_SECURITY_FILE_ACCESS_MODE: disabled
+
+  # Writes the index that the server reads. Runs only by hand or on a schedule. It has the tunnel's network and no other,
+  # so it can fetch nothing while the tunnel is down.
+  indexer:
+    <<: *common
+    profiles: [index]
+    mem_limit: {{ docs_index_docker_indexer_memory_limit }}
+    network_mode: "container:{{ vpn_exit_docker_container_name }}"
+    environment:
+      DOCS_MCP_TELEMETRY: "false"
