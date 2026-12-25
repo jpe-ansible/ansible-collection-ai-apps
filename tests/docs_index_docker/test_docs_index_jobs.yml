@@ -27,3 +27,15 @@
         _expected: >-
           node dist/index.js scrape stream https://docs.example.com/1.1/ --version 1.1 --replace --scrape-mode fetch
           --include-pattern '/\/1.1\/.+$/'; node dist/index.js refresh edge --version 2.0
+
+    - name: Assert a complete index starts nothing
+      ansible.builtin.assert:
+        quiet: true
+        that: docs_index_docker_jobs is not truthy
+      vars:
+        docs_index_docker_products:
+          - name: stream
+            versions: ["1.0"]
+            url: https://docs.example.com/{version}/
+        docs_index_docker_list:
+          stdout: '[{"name": "stream", "versions": [{"version": "1.0", "status": "completed"}]}]'
