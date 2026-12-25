@@ -69,25 +69,11 @@ argument_specs:
           - arxiv
       # --- Access and proxy ------------------------------------------------------
       searxng_docker_secret_key:
-        description: >-
-          Secret key of the SearXNG server, taken from the searxng_secret_key
-          entry of the bao_apps_secrets dictionary. The enabled role stops when
-          it is empty.
+        description: Secret key of the SearXNG server. The enabled role stops when it is empty.
         type: str
         no_log: true
-      searxng_docker_proxy_host:
-        description: >-
-          Address of the forward proxy, taken from the first container_ip
-          inventory address among the hosts of the squid_group group.
-        type: str
-      searxng_docker_proxy_port:
-        description: >-
-          Port of the forward proxy, taken from the squid_proxy entry of the
-          service ports of the infrastructure inventory.
-        type: int
       searxng_docker_proxy_url:
         description: >-
-          Proxy URL handed to SearXNG for engine requests and to the Docker
-          daemon for image pulls, composed from the proxy host and port
-          variables.
+          URL of the forward proxy for every engine request and for the image
+          pulls of the Docker daemon. The enabled role stops when it is empty.
         type: str

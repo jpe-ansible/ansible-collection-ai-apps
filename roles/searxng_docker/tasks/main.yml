@@ -1,11 +1,10 @@
 ---
-- name: Require the SearXNG secret key
+- name: Require the secret key and the proxy
   ansible.builtin.assert:
     that:
       - searxng_docker_secret_key | length > 0
-    fail_msg: >-
-      searxng_docker_secret_key must be supplied by
-      bao_apps_secrets.searxng_secret_key.
+      - searxng_docker_proxy_url | length > 0
+    fail_msg: searxng_docker_secret_key and searxng_docker_proxy_url are required.
     quiet: true
   when: searxng_docker_enabled | bool
 

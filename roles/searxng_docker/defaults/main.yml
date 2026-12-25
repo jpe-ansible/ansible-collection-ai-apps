@@ -21,16 +21,10 @@ searxng_docker_engines_keep_only:
   - github
   - stackoverflow
   - arxiv
-searxng_docker_secret_key: "{{ (bao_apps_secrets | default({})).searxng_secret_key | default('') }}"
+# Secret key of the server. Required.
+searxng_docker_secret_key: ""
 # The upstream image runs SearXNG as this uid; settings.yml holds the secret key, so only it reads the file.
 searxng_docker_uid: 977
 
-# Forward proxy for engine requests and image pulls: the squid guest's
-# inventory-derived address and the published port constant.
-searxng_docker_proxy_host: >-
-  {{ groups['squid_group'] | default([]) | map('extract', hostvars, 'container_ip') | select('truthy') | first
-     | mandatory('no member of squid_group — the `squid`-tagged LXC must be in the published tofu inventory') }}
-searxng_docker_proxy_port: >-
-  {{ tofu_data.constants.service_ports.squid_proxy
-     | mandatory('tofu_data.constants.service_ports.squid_proxy missing — regenerate tofu_inventory.json') }}
-searxng_docker_proxy_url: "http://{{ searxng_docker_proxy_host }}:{{ searxng_docker_proxy_port }}"
+# Forward proxy for engine requests and image pulls, for example http://192.0.2.10:3128. Required.
+searxng_docker_proxy_url: ""

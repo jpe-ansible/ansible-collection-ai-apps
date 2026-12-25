@@ -1,5 +1,5 @@
 ---
-- name: Verify the enabled SearXNG role refuses to run without a secret key
+- name: Verify the enabled SearXNG role refuses to run without its required values
   hosts: localhost
   gather_facts: false
   vars_files:
