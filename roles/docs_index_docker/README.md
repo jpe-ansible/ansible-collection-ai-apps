@@ -16,7 +16,13 @@ docs_index_docker_products:
     url: https://docs.cribl.io/stream/{version}/
 ```
 
-Then add `docs_index_scrape` to the tags of a run. That run indexes what is missing; no other run fetches a page. The indexer runs inside the tunnel
-of [`vpn_exit_docker`](../vpn_exit_docker/README.md) and has no other network.
+Then add `docs_index_scrape` to the tags of a run. That run starts the indexer, which works through the missing versions in the background; no other
+run fetches a page. The indexer runs inside the tunnel of [`vpn_exit_docker`](../vpn_exit_docker/README.md) and has no other network.
+
+This shows how far it is. A version is ready when its status is `completed`; a run with the tag builds every other version again.
+
+```bash
+cd /opt/docs-index && docker compose exec server node dist/index.js list
+```
 
 The other variables are in [`meta/argument_specs.yml`](meta/argument_specs.yml).
