@@ -9,6 +9,8 @@ argument_specs:
       docs_index_docker_image:
         description: Grounded Docs image, pinned to a tag and a digest.
         type: str
+        default: >-
+          ghcr.io/arabold/docs-mcp-server:3.7.1@sha256:1c604dd74eadb4b41af6752b719ae9e14d435d404bc1bd4c07386f53ecdcb8d6
       docs_index_docker_data_dir:
         description: Folder of the Compose file and the index.
         type: path

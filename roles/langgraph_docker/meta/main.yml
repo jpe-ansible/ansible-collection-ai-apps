@@ -8,7 +8,7 @@ galaxy_info:
     LangSmith key and no cloud egress; runs are traced to the homelab Cribl OTLP
     pipeline. Wired to the LiteLLM router for its model backend.
   license: Apache-2.0
-  min_ansible_version: "2.14"
+  min_ansible_version: "2.21"
   platforms:
     - name: Debian
       versions:

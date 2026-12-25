@@ -12,6 +12,11 @@ Ansible collection for self-hosted AI applications. Galaxy name: `jacobpevans.ai
 | `jacobpevans.ai_apps.langgraph_docker` | Self-hosted, zero-cloud LangGraph on an LXC via Docker Compose: the open-source in-memory... |
 | `jacobpevans.ai_apps.vpn_exit_docker` | WireGuard tunnel in a container: the only way out for page fetchers |
 
+## Tested with
+
+- `ansible-core` 2.21
+- `ansible-core` 2.22
+
 ## Install
 
 ```yaml
@@ -32,6 +37,13 @@ collections:
     version: v0
 ```
 
+To build and install locally:
+
+```bash
+ansible-galaxy collection build
+ansible-galaxy collection install ./jacobpevans-ai_apps-*.tar.gz
+```
+
 ## Use
 
 ```yaml
@@ -39,6 +51,14 @@ collections:
   roles:
     - role: jacobpevans.ai_apps.langgraph_docker
 ```
+
+## Support and contributing
+
+Report issues on the [GitHub issues page](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues).
+This collection follows the [Ansible Code of Conduct](https://docs.ansible.com/ansible/latest/community/code_of_conduct.html).
+Releases follow semantic versioning; see [CHANGELOG.md](CHANGELOG.md) for release history.
+For contribution guidelines, see the
+[Ansible Collections Contributor Guide](https://docs.ansible.com/ansible/latest/community/collection_contributors/index.html).
 
 ## Licence
 
