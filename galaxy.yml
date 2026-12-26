@@ -10,8 +10,11 @@ license:
   - Apache-2.0
 # Exact versions are pinned in requirements.yml, which Renovate maintains.
 dependencies:
+  ansible.utils: "*"
   community.docker: "*"
   community.hashi_vault: "*"
+  jacobpevans.llm_router: "*"
+  jacobpevans.platform: "*"
 tags:
   - ansible
   - infrastructure
