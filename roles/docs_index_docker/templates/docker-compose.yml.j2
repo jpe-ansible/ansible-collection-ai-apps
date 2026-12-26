@@ -38,3 +38,5 @@ services:
     network_mode: "container:{{ vpn_exit_docker_container_name }}"
     environment:
       DOCS_MCP_TELEMETRY: "false"
+      # One page at a time, to be polite to the vendor.
+      DOCS_MCP_SCRAPER_MAX_CONCURRENCY: "1"
