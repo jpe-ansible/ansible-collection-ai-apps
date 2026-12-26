@@ -12,9 +12,9 @@ One entry in `docs_index_docker_products` adds a product or a version:
 
 ```yaml
 docs_index_docker_products:
-  - name: cribl-stream
-    versions: ["4.19", "4.20"]
-    url: https://docs.cribl.io/stream/{version}/
+  - name: example
+    versions: ["1.0", "2.0"]
+    url: https://docs.example.com/{version}/
 ```
 
 Then add `docs_index_scrape` to the tags of a run. That run starts the indexer, which works through the missing versions in the background, one
