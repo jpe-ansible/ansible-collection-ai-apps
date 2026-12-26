@@ -1,0 +1,51 @@
+---
+llamaindex_data_dir: /opt/llamaindex
+
+# Configure log forwarding only when the caller supplies its destination.
+llamaindex_syslog_route_enabled: false
+llamaindex_syslog_rsyslog_config_path: /etc/rsyslog.d/05-llamaindex.conf
+llamaindex_syslog_queue_max_disk_space: 256m
+
+llamaindex_embed_model: embed
+llamaindex_index_enabled: true
+llamaindex_index_on_calendar: "*-*-* 06:47:00 UTC"
+# The caller supplies llamaindex_sources. Each source has a name and either a
+# URL or a local path; required sources fail the indexing run when unavailable.
+
+# Registry generation is optional and uses data supplied by the caller.
+llamaindex_registry_enabled: false
+
+# The indexer updates this sentinel after a successful run. A stale existing
+# sentinel makes the next convergence fail; a missing sentinel is expected
+# before the first successful run.
+llamaindex_freshness_sentinel: "{{ llamaindex_data_dir }}/.last_successful_index"
+llamaindex_freshness_max_age_hours: 48
+
+# This independent incremental index is opt-in and requires a search endpoint
+# and token from the caller.
+llamaindex_agent_sessions_enabled: false
+llamaindex_agent_sessions_collection: agent_sessions
+llamaindex_agent_sessions_on_calendar: "*-*-* 06:35:00 UTC"
+llamaindex_agent_sessions_config_path: "{{ llamaindex_data_dir }}/agent_sessions.yaml"
+llamaindex_agent_sessions_watermark_path: "{{ llamaindex_data_dir }}/agent_sessions-watermarks.json"
+llamaindex_agent_sessions_harnesses:
+  - name: claude
+    index: claude
+    role_field: message.role
+    content_field: message.content
+    session_field: session_id
+    cwd_field: cwd
+  - name: codex
+    index: codex
+    role_field: message.role
+    content_field: message.content
+    session_field: session_id
+    cwd_field: cwd
+  - name: gemini
+    index: gemini
+    role_field: message.role
+    content_field: message.content
+    session_field: session_id
+    cwd_field: cwd
+
+llamaindex_verify_router: true
