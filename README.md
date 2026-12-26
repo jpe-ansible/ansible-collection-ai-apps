@@ -10,6 +10,7 @@ Ansible collection for self-hosted AI applications. Galaxy name: `jacobpevans.ai
 | `jacobpevans.ai_apps.dify_docker` | Self-hosted Dify via Docker Compose: apps, knowledge, agent sandbox and an egress proxy |
 | `jacobpevans.ai_apps.docs_index_docker` | Searchable index of product documentation over MCP, one index for each product version |
 | `jacobpevans.ai_apps.langgraph_docker` | Self-hosted, zero-cloud LangGraph on an LXC via Docker Compose: the open-source in-memory... |
+| `jacobpevans.ai_apps.searxng_docker` | SearXNG web search API with JSON results via Docker Compose, with a forward proxy for all engine requests |
 | `jacobpevans.ai_apps.vpn_exit_docker` | WireGuard tunnel in a container: the only way out for page fetchers |
 
 ## Install
@@ -32,7 +33,7 @@ collections:
     version: v0
 ```
 
-## Use
+## Usage
 
 ```yaml
 - hosts: all
