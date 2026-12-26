@@ -12,6 +12,8 @@ license:
 dependencies:
   community.docker: "*"
   community.hashi_vault: "*"
+  dryvist.homelab: "*"
+  jacobpevans.platform: "*"
 tags:
   - ansible
   - infrastructure
