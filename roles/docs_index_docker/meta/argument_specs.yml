@@ -32,7 +32,7 @@ argument_specs:
         default: []
         options:
           name:
-            description: Name an agent asks for, such as cribl-stream.
+            description: Name an agent asks for.
             type: str
             required: true
           versions:

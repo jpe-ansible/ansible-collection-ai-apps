@@ -1,0 +1,43 @@
+---
+# The configured secret store remains authoritative for generated values.
+
+# Image tags — single source of truth. Bump via Renovate or manual review.
+langflow_docker_app_image: >-
+  langflowai/langflow:1.14.1@sha256:010c1c9036b3495baa9122a0b9840cf20f54f5acbd62ce368282507f47a7b1c3
+langflow_docker_postgres_image: >-
+  postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+langflow_docker_redis_image: "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
+
+langflow_docker_container_name: langflow
+langflow_docker_data_dir: /opt/langflow
+langflow_docker_postgres_data_dir: "{{ langflow_docker_data_dir }}/postgres"
+langflow_docker_app_data_dir: "{{ langflow_docker_data_dir }}/data"
+
+# Container-internal mount paths (image contracts — set once, referenced in template).
+langflow_docker_postgres_internal_data: /var/lib/postgresql/data
+langflow_docker_app_internal_data: /app/langflow
+
+# Compose service names (also the Docker DNS hostnames used in the DB URL).
+langflow_docker_db_service: postgres
+langflow_docker_app_service: langflow
+langflow_docker_redis_service: redis
+
+# Database identity.
+langflow_docker_db_name: langflow
+langflow_docker_db_user: langflow
+
+# Restart policy applied to every service in the stack. Also absorbs the
+# first-boot race where langflow starts before postgres finishes initdb —
+# langflow restarts until the DB accepts connections.
+langflow_docker_restart_policy: unless-stopped
+
+langflow_docker_database_url: >-
+  postgresql://{{ langflow_docker_db_user }}:{{ langflow_docker_db_password }}@{{
+  langflow_docker_db_service }}:{{ langflow_docker_postgres_port }}/{{
+  langflow_docker_db_name }}
+
+langflow_docker_superuser: ""
+langflow_docker_superuser_password: ""
+langflow_docker_db_password: ""
+langflow_docker_llm_api_key: ""
+langflow_docker_secret_key: ""

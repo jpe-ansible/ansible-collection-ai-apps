@@ -6,6 +6,7 @@ Ansible collection for self-hosted AI applications. Galaxy name: `jacobpevans.ai
 
 | Role | Purpose |
 | --- | --- |
+| `jacobpevans.ai_apps.open_webui` | Open WebUI chat front end with caller-configured API, document extraction and telemetry connections |
 | `jacobpevans.ai_apps.crawl4ai_docker` | Crawl4AI web crawling API from the upstream image via Docker Compose, with a forward proxy for all page fetches |
 | `jacobpevans.ai_apps.dify_docker` | Self-hosted Dify via Docker Compose: apps, knowledge, agent sandbox and an egress proxy |
 | `jacobpevans.ai_apps.docs_index_docker` | Searchable index of product documentation over MCP, one index for each product version |
