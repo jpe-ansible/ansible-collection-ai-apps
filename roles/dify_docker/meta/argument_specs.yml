@@ -1,0 +1,355 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy Dify with Docker Compose
+    description: >-
+      Renders and deploys the Dify service stack with Docker Compose, configures
+      its model provider, and optionally imports catalog apps and publishes
+      their MCP servers.
+    options:
+      # --- Images and stack --------------------------------------------------
+      dify_docker_api_image:
+        description: Image used by the Dify API service.
+        type: str
+      dify_docker_web_image:
+        description: Image used by the Dify web service.
+        type: str
+      dify_docker_plugin_daemon_image:
+        description: Image used by the plugin daemon service.
+        type: str
+      dify_docker_sandbox_image:
+        description: Image used by the code sandbox service.
+        type: str
+      dify_docker_weaviate_image:
+        description: Image used by the vector store service.
+        type: str
+      dify_docker_agent_backend_image:
+        description: Image used by the Agent backend service.
+        type: str
+      dify_docker_local_sandbox_image:
+        description: Image used by the local Agent sandbox service.
+        type: str
+      dify_docker_postgres_image:
+        description: Image used by the PostgreSQL service.
+        type: str
+      dify_docker_redis_image:
+        description: Image used by the Redis service.
+        type: str
+      dify_docker_nginx_image:
+        description: Image used by the Nginx entrypoint service.
+        type: str
+      dify_docker_ssrf_proxy_image:
+        description: Image used by the server-side request forgery proxy service.
+        type: str
+      dify_docker_container_name:
+        description: Name assigned to the stack entrypoint container.
+        type: str
+      dify_docker_data_dir:
+        description: Directory that holds the rendered Compose project and persistent data.
+        type: path
+      dify_docker_upgrade_backup_dir:
+        description: Directory that holds pre-upgrade backups.
+        type: path
+      dify_docker_upgrade_backup_retention_count:
+        description: Number of pre-upgrade backups retained.
+        type: int
+      dify_docker_stop_timeout_seconds:
+        description: Time in seconds allowed for containers to stop during an upgrade.
+        type: int
+      dify_docker_min_free_bytes_before_pull:
+        description: Minimum free bytes required on the data filesystem before image pulls.
+        type: int
+      dify_docker_restart_policy:
+        description: Restart policy applied to the stack services.
+        type: str
+      # --- Workflow runtime --------------------------------------------------
+      dify_docker_workflow_max_execution_time:
+        description: Maximum workflow execution time in seconds.
+        type: int
+      dify_docker_workflow_max_execution_steps:
+        description: Maximum number of steps allowed in a workflow execution.
+        type: int
+      dify_docker_celery_broker_visibility_timeout:
+        description: Time in seconds before an unacknowledged Celery task becomes visible again.
+        type: int
+      dify_docker_plugin_max_execution_timeout:
+        description: Maximum plugin execution time in seconds.
+        type: int
+      dify_docker_redis_appendonly:
+        description: Whether Redis append-only persistence is enabled.
+        type: bool
+      dify_docker_celery_worker_amount:
+        description: Number of Celery worker processes started by each worker container.
+        type: int
+      dify_docker_workflow_schedule_poller_enabled:
+        description: Whether the workflow schedule poller is enabled.
+        type: bool
+      dify_docker_trigger_provider_refresh_enabled:
+        description: Whether trigger provider refresh jobs are enabled.
+        type: bool
+      dify_docker_trigger_url:
+        description: Public base URL advertised for workflow triggers.
+        type: str
+      dify_docker_internal_trigger_url:
+        description: Compose service URL used by imported agent workflow triggers.
+        type: str
+      dify_docker_otel_endpoint:
+        description: Base URL used for OpenTelemetry exports.
+        type: str
+      dify_docker_otel_sampling_rate:
+        description: Fraction of traces sampled for export.
+        type: float
+      dify_docker_otel_protocol:
+        description: Protocol used for OpenTelemetry exports.
+        type: str
+      dify_docker_otel_trace_endpoint:
+        description: URL that receives exported OpenTelemetry traces.
+        type: str
+      dify_docker_ops_trace_queue:
+        description: Celery queue used by the operations trace pipeline.
+        type: str
+      dify_docker_ops_trace_export_max_attempts:
+        description: Maximum number of attempts to export an operations trace.
+        type: int
+      dify_docker_trace_payload_sweep_enabled:
+        description: Whether expired trace payloads are swept.
+        type: bool
+      dify_docker_app_package_max_workflow_tools:
+        description: Maximum number of workflow tools allowed in an app package.
+        type: int
+      dify_docker_gunicorn_keep_alive:
+        description: Gunicorn keep-alive timeout in seconds.
+        type: int
+      dify_docker_compose_min_version:
+        description: Minimum Compose CLI release required before rendering the stack.
+        type: str
+      # --- Database and service ports ---------------------------------------
+      dify_docker_db_user:
+        description: User created for the main application database.
+        type: str
+      dify_docker_db_name:
+        description: Name of the main application database.
+        type: str
+      dify_docker_plugin_db_name:
+        description: Name of the database used by the plugin daemon.
+        type: str
+      dify_docker_weaviate_user:
+        description: User associated with the vector store API key.
+        type: str
+      dify_docker_web_port:
+        description: Host port published by the stack entrypoint.
+        type: int
+      dify_docker_postgres_port:
+        description: Internal port used by the PostgreSQL service.
+        type: int
+      dify_docker_redis_port:
+        description: Internal port used by the Redis service.
+        type: int
+      dify_docker_api_port:
+        description: Internal port used by the Dify API service.
+        type: int
+      dify_docker_agent_backend_port:
+        description: Internal port used by the Agent backend service.
+        type: int
+      dify_docker_local_sandbox_port:
+        description: Internal port used by the local Agent sandbox service.
+        type: int
+      dify_docker_plugin_daemon_port:
+        description: Internal port used by the plugin daemon service.
+        type: int
+      dify_docker_web_internal_port:
+        description: Internal port used by the Dify web service.
+        type: int
+      dify_docker_weaviate_port:
+        description: Internal port used by the vector store service.
+        type: int
+      dify_docker_sandbox_port:
+        description: Internal port used by the code sandbox service.
+        type: int
+      dify_docker_ssrf_proxy_port:
+        description: Internal port used by the server-side request forgery proxy.
+        type: int
+      dify_docker_nginx_client_max_body_size:
+        description: Maximum request body size accepted by the Nginx entrypoint.
+        type: str
+      # --- Secrets and application storage ----------------------------------
+      dify_docker_secret_key:
+        description: Persistent application key used to sign sessions and protect stored credentials.
+        type: str
+        no_log: true
+      dify_docker_secret_key_path:
+        description: Guest path used to read or write the local copy of the application key.
+        type: path
+      dify_docker_openbao_path:
+        description: Secret store path used for this application instance.
+        type: str
+      dify_docker_agent_app_leaf_segment:
+        description: Path segment used for catalog app secret leaves.
+        type: str
+      dify_docker_publish_agent_mcp:
+        description: Whether imported catalog apps are published as MCP servers.
+        type: bool
+      dify_docker_publish_agent_mcp_apps:
+        description: Catalog app names selected for MCP publication.
+        type: list
+        elements: str
+      dify_docker_bao_validate_certs:
+        description: Whether TLS certificates are verified for secret store requests.
+        type: bool
+      dify_docker_app_lookup_max_pages:
+        description: Maximum number of app listing pages searched by exact-name lookups.
+        type: int
+      dify_docker_db_password:
+        description: Password used by the main application database.
+        type: str
+        no_log: true
+      dify_docker_redis_password:
+        description: Password used to authenticate to Redis.
+        type: str
+        no_log: true
+      dify_docker_sandbox_api_key:
+        description: API key shared with the code sandbox service.
+        type: str
+        no_log: true
+      dify_docker_weaviate_api_key:
+        description: API key used to authenticate with the vector store.
+        type: str
+        no_log: true
+      dify_docker_plugin_daemon_key:
+        description: Shared key used to authenticate API requests to the plugin daemon.
+        type: str
+        no_log: true
+      dify_docker_inner_api_key:
+        description: Shared key used to authenticate plugin daemon callbacks to the API.
+        type: str
+        no_log: true
+      dify_docker_agent_api_token:
+        description: Token used to authenticate the Agent backend with the API.
+        type: str
+        no_log: true
+      dify_docker_agent_server_secret_key:
+        description: Key used to protect Agent backend session tokens.
+        type: str
+        no_log: true
+      dify_docker_agent_local_sandbox_auth_token:
+        description: Token used to authenticate requests from the local Agent sandbox.
+        type: str
+        no_log: true
+      dify_docker_public_url:
+        description: Public base URL used by the browser console and application APIs.
+        type: str
+      dify_docker_server_console_api_url:
+        description: Compose service URL used for server-side console API requests.
+        type: str
+      # --- Model provider ----------------------------------------------------
+      dify_docker_provision_model_provider:
+        description: Whether the role configures the Dify model provider and its models.
+        type: bool
+      dify_docker_model_provider_plugin_id:
+        description: Marketplace identifier of the model provider plugin.
+        type: str
+      dify_docker_model_provider_plugin_unique_identifier:
+        description: Exact plugin identifier passed to the Dify plugin installer.
+        type: str
+      dify_docker_model_provider_id:
+        description: Provider identifier used when registering models.
+        type: str
+      dify_docker_model_endpoint_url:
+        description: Base URL of the model API used by the provider.
+        type: str
+      dify_docker_model_api_key:
+        description: API key used by Dify to call the model provider.
+        type: str
+        no_log: true
+      dify_docker_default_llm_model:
+        description: Default model role used when registering available models.
+        type: str
+      dify_docker_default_llm_context_size:
+        description: Default context size assigned when the model registry has no value.
+        type: str
+      dify_docker_llm_models:
+        description: Model entries derived from the configured router capabilities.
+        type: list
+        elements: dict
+      # --- Agent apps and providers -----------------------------------------
+      dify_docker_admin_password:
+        description: Password used to create or authenticate the Dify administrator.
+        type: str
+        no_log: true
+      dify_docker_seed_app:
+        description: Whether a starter chat app is created on first setup.
+        type: bool
+      dify_docker_seed_app_name:
+        description: Name assigned to the starter chat app.
+        type: str
+      dify_docker_import_agent_dsls:
+        description: Whether catalog and private agent definitions are imported.
+        type: bool
+      dify_docker_agent_dsl_select:
+        description: Catalog app names selected for import, with an empty list selecting all entries.
+        type: list
+        elements: str
+      dify_docker_agent_dsl_update_existing:
+        description: Whether selected existing catalog apps are re-imported even when unchanged.
+        type: bool
+      dify_docker_private_agent_dsls:
+        description: Private agent definitions supplied with a name, source URL, and content digest.
+        type: list
+        elements: dict
+      dify_docker_private_agent_dsl_token:
+        description: Bearer token used to fetch private agent definitions.
+        type: str
+        no_log: true
+      dify_docker_rotation_app_name:
+        description: Catalog app name whose workflow triggers are reconciled.
+        type: str
+      dify_docker_agent_app_variables:
+        description: Declared environment variable sources for each catalog app.
+        type: dict
+        no_log: true
+      dify_docker_agent_tool_providers:
+        description: Catalog app placeholders mapped to workspace tool provider names.
+        type: dict
+      dify_docker_agent_mcp_providers:
+        description: MCP providers declared for catalog app tool nodes.
+        type: list
+        elements: dict
+      dify_docker_agent_tool_provider_plugins:
+        description: Marketplace tool provider plugins installed before catalog app imports.
+        type: list
+        elements: dict
+      dify_docker_marketplace_api_base:
+        description: Base URL of the Dify plugin marketplace API.
+        type: str
+      dify_docker_agent_secret_id_ttl:
+        description: Lifetime assigned to secret identifiers minted for declared app variables.
+        type: str
+      dify_docker_agent_secret_id_app_metadata_key:
+        description: Metadata key that records the app name on minted secret identifiers.
+        type: str
+      dify_docker_agent_issuer_env_names:
+        description: Environment variable names used to read the secret identifier issuer credentials.
+        type: dict
+      dify_docker_agent_issuer_role_id:
+        description: Role identifier used to authenticate the secret identifier issuer.
+        type: str
+      dify_docker_agent_issuer_secret_id:
+        description: Secret identifier used to authenticate the secret identifier issuer.
+        type: str
+        no_log: true
+      dify_docker_agent_issuer_auth_mount:
+        description: Secret store authentication mount used by the issuer.
+        type: str
+      dify_docker_agent_app_config_from_leaf:
+        description: Whether declared app configuration is read from each app's secret leaf.
+        type: bool
+      dify_docker_agent_live_apps:
+        description: Catalog app names permitted to use live mode.
+        type: list
+        elements: str
+      dify_docker_agent_mode_suffix:
+        description: Suffix used to identify an app variable that controls runtime mode.
+        type: str
+      dify_docker_agent_mode_shadow_value:
+        description: Required value for runtime mode variables on apps not enabled for live mode.
+        type: str

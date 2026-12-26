@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.4.0...v0.4.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **docs_index_docker:** read one page at a time ([#18](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/18)) ([0e47358](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/0e47358a13932520132053042444d2168d670e2f))
+
 ## [0.4.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.3.0...v0.4.0) (2026-12-26)
 
 
