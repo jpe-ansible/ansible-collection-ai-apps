@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.4.1...v0.5.0) (2026-12-26)
+
+
+### Features
+
+* **ai-apps:** add reusable Open WebUI role ([e1827a1](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/e1827a1bd81329dd4a1cf4a7cef81622059a53ef))
+* **open_webui:** add the Open WebUI role ([#22](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/22)) ([e1827a1](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/e1827a1bd81329dd4a1cf4a7cef81622059a53ef))
+
 ## [0.4.1](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.4.0...v0.4.1) (2026-12-26)
 
 
