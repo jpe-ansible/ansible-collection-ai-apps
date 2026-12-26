@@ -1,0 +1,120 @@
+---
+# Open WebUI chat front end, installed with uv into a virtual environment and
+# managed by systemd.
+
+open_webui_user: open-webui
+open_webui_home: /opt/open-webui
+open_webui_venv: /opt/open-webui/venv
+open_webui_data_dir: /var/lib/open-webui   # persistent DB/config (DATA_DIR)
+open_webui_python: "3.11"
+open_webui_uv_install_url: "https://astral.sh/uv/install.sh"
+
+# The caller supplies every service endpoint and credential.
+open_webui_model_group_aliases: "{{ llm_router_model_group_aliases | default({}) }}"
+open_webui_capability_members: "{{ llm_router_capability_members | default([]) }}"
+open_webui_ocr_model: "{{ llm_router_ocr_model | default('') }}"
+open_webui_model_name_map: >-
+  {%- set ns = namespace(names=open_webui_model_group_aliases | default({})) -%}
+  {%- for m in open_webui_capability_members | default([]) -%}
+  {%- if m.context_window is defined and m.context_window is not none -%}
+  {%- set _ = ns.names.update({m.client_model_id: m.route_group}) -%}
+  {%- endif -%}
+  {%- endfor -%}
+  {{ ns.names }}
+open_webui_default_model: "{{ open_webui_model_name_map.get(ai_default_model, ai_default_model) }}"
+
+# Public name used by Open WebUI for links, CORS and secure cookies.
+open_webui_url: "https://{{ open_webui_hostname }}"
+
+# --- Document extraction: docling-serve ---------------------------------------
+open_webui_content_extraction_engine: docling
+
+# The model that reads every page: the enabled OCR model, or the primary model
+# when no OCR model is configured. The caller provides these model registry
+# values so the role uses a model served by its configured API endpoint.
+#
+# The collection role does not load the model registry; the caller provides
+# its model values.
+open_webui_docling_vlm_model: "{{ open_webui_ocr_model | default(llm_router_primary_model, true) }}"
+# The page prompt of the OCR models' own model cards; the primary model answers
+# it with the page as Markdown.
+open_webui_docling_vlm_prompt: "document parsing."
+
+# Whole-document VLM conversion as `VlmConvertOptions`: the model specification
+# and API engine connection settings.
+#
+# Document extraction reaches the model over the same OpenAI-compatible API as
+# chat completions, using the same credential. The URL includes
+# `/chat/completions`, not only the API base.
+open_webui_docling_vlm_config:
+  model_spec:
+    name: unlimited-ocr
+    default_repo_id: "{{ open_webui_docling_vlm_model }}"
+    prompt: "{{ open_webui_docling_vlm_prompt }}"
+    # Keep the generic markdown output format.
+    response_format: markdown
+    # Raised from docling's 4096 default: that is a whole page of dense markdown
+    # and a truncated page fails silently, as short-but-valid output.
+    max_new_tokens: 8192
+  engine_options:
+    engine_type: api
+    url: "{{ open_webui_openai_api_base_url }}/chat/completions"
+    headers:
+      Authorization: "Bearer {{ open_webui_openai_api_key }}"
+    # Setting params at all makes the engine skip the model_spec-derived
+    # defaults entirely rather than merging them, so the model id has to be
+    # named here even though default_repo_id already carries it.
+    params:
+      model: "{{ open_webui_docling_vlm_model }}"
+    # One page at a time avoids queueing concurrent work behind a single worker.
+    concurrency: 1
+    # Per-page, not per-document. A full page through a local VLM is far slower
+    # than a chat turn, and at concurrency 1 pages wait behind each other too.
+    timeout: 600
+
+# Open WebUI forwards these verbatim as multipart form fields to docling's
+# /v1/convert/file, so every nested object has to arrive as an escaped JSON
+# STRING (hence the per-value to_json) — a raw object is silently dropped.
+#
+# `vlm` routes EVERY page through the model above instead of the layout +
+# TableFormer + local-OCR chain, trading throughput for accuracy on the scanned
+# and mixed documents that are the reason this service exists.
+open_webui_docling_params:
+  pipeline: vlm
+  # Inert under the `vlm` pipeline — kept so the standard pipeline is still
+  # fully configured for any caller that selects it. ocr_engine is the
+  # deprecated spelling of ocr_preset and is only synced when ocr_preset is
+  # unset, so setting both would silently drop this value.
+  do_ocr: true
+  force_ocr: false
+  ocr_preset: easyocr
+  ocr_lang: ["en"]
+  table_mode: accurate
+  # No do_picture_description: with whole pages already going through the VLM,
+  # a second per-figure captioning pass re-sends crops of what the page-level
+  # conversion just read.
+  vlm_pipeline_custom_config: "{{ open_webui_docling_vlm_config | to_json }}"
+
+# --- Observability: native OTLP/HTTP -----------------------------------------
+open_webui_otel_service_name: open-webui
+
+# Headless first-run admin; the first signup becomes the admin account.
+open_webui_admin_email: ""
+open_webui_admin_password: ""
+
+# --- Brain runtime source: OpenBao -------------------------------------------
+# The caller supplies the OpenBao endpoint, KV path and AppRole credentials.
+# A missing credential leaves the timer idle; a failed poll keeps the running
+# default model.
+open_webui_brain_sync_enabled: true
+open_webui_brain_sync_script_path: /usr/local/bin/open-webui-brain-sync.sh
+open_webui_brain_sync_env_path: /etc/open-webui-brain-sync.env
+open_webui_brain_sync_state_dir: /etc/open-webui-brain-sync
+open_webui_brain_sync_state_file: "{{ open_webui_brain_sync_state_dir }}/current-model"
+open_webui_brain_sync_interval: "5min"
+open_webui_brain_sync_bao_mount: secret
+open_webui_brain_sync_bao_path: ""
+open_webui_brain_sync_bao_field: active_model
+open_webui_brain_sync_bao_addr: ""
+open_webui_brain_sync_role_id: ""
+open_webui_brain_sync_secret_id: ""
