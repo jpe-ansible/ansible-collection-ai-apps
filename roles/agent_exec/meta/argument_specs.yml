@@ -1,0 +1,70 @@
+---
+argument_specs:
+  main:
+    short_description: Configure a Python agent runtime with tracing
+    description: >-
+      Installs a Python virtual environment, a systemd service and OpenTelemetry
+      instrumentation for a user-managed CrewAI or LangChain entry point. The
+      caller supplies the telemetry and model endpoint URLs.
+    options:
+      agent_exec_user:
+        description: System account used to run the agent service.
+        type: str
+        default: agent-exec
+      agent_exec_home:
+        description: Home and working directory for the agent service.
+        type: path
+        default: /var/lib/agent-exec
+      agent_exec_venv:
+        description: Python virtual environment path.
+        type: path
+        default: /opt/agent-exec-venv
+      agent_exec_service:
+        description: Systemd service name.
+        type: str
+        default: agent-exec
+      agent_exec_pip_packages:
+        description: Python packages installed into the virtual environment.
+        type: list
+        elements: str
+        default:
+          - crewai
+          - crewai-tools
+          - langchain
+          - opentelemetry-api
+          - opentelemetry-sdk
+          - opentelemetry-exporter-otlp
+          - opentelemetry-instrumentation-crewai
+          # renovate: datasource=pypi depName=opentelemetry-instrumentation-langchain
+          - opentelemetry-instrumentation-langchain==0.64.1
+      agent_exec_interval_seconds:
+        description: Delay between agent execution cycles.
+        type: int
+        default: 900
+      agent_exec_model_large:
+        description: Model identifier for the large tier.
+        type: str
+        default: openai/default
+      agent_exec_model_light:
+        description: Model identifier derived from the router light tier.
+        type: str
+        default: >-
+          openai/{{ (llm_router_light_models | rejectattr('embedding', 'defined')
+                     | first).client_model_id }}
+      agent_exec_api_key:
+        description: OpenAI-compatible API key supplied to both model clients.
+        type: str
+        default: sk-noauth
+        no_log: true
+      agent_exec_otel_endpoint:
+        description: OTLP/HTTP base endpoint used for trace export.
+        type: str
+        required: true
+      agent_exec_model_large_base_url:
+        description: OpenAI-compatible base URL for the large model tier.
+        type: str
+        required: true
+      agent_exec_model_light_base_url:
+        description: OpenAI-compatible base URL for the light model tier.
+        type: str
+        required: true
