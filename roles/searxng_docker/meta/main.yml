@@ -1,0 +1,26 @@
+---
+galaxy_info:
+  author: Jacob Evans
+  description: >-
+    SearXNG self-hosted metasearch API using the upstream Docker image and
+    Compose deployment.
+  license: Apache-2.0
+  min_ansible_version: "2.21"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+  galaxy_tags:
+    - ai
+    - searxng
+    - docker
+
+dependencies:
+  # Shared Docker-in-LXC bootstrap (Docker CE and the Compose plugin).
+  - role: jacobpevans.platform.docker_engine
+    docker_engine_configure_daemon_json: true
+    docker_engine_proxy_url: "{{ searxng_docker_proxy_url }}"
+    when: searxng_docker_enabled | bool
+
+collections:
+  - community.docker
