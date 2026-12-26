@@ -1,0 +1,29 @@
+---
+galaxy_info:
+  author: JacobPEvans
+  description: >-
+    freellmapi, the OpenAI-compatible gateway pooling free LLM API tiers,
+    egressing through a caller-configured Gluetun WireGuard tunnel.
+  license: Apache-2.0
+  min_ansible_version: "2.15"
+
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+
+  galaxy_tags:
+    - freellmapi
+    - gluetun
+    - docker
+    - ai
+
+dependencies:
+  # Shared Docker bootstrap; the role deploys through the Compose CLI.
+  - role: jacobpevans.platform.docker_engine
+    docker_engine_configure_daemon_json: true
+
+collections:
+  - community.docker
+  - ansible.utils
