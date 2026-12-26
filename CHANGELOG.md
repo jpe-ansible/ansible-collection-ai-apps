@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.3.0...v0.4.0) (2026-12-26)
+
+
+### Features
+
+* **searxng_docker:** serve web search results as JSON ([#14](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/14)) ([38fb0c2](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/38fb0c24fef2b21552106ec769252279196ffeed))
+
 ## [0.3.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.2.0...v0.3.0) (2026-12-25)
 
 
