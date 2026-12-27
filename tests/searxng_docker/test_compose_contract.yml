@@ -32,6 +32,7 @@
           - _rendered.services.searxng.ports == ['8080:8080']
           - _nondefault_rendered.services.searxng.ports == ['12345:8080']
           - _rendered.services.searxng.cap_drop == ['ALL']
+          - _rendered.services.searxng.user == '977:977'
           - _rendered.services.searxng.security_opt == ['no-new-privileges:true']
           - _rendered.services.searxng.restart == searxng_docker_restart_policy
           - _rendered.services.searxng.mem_limit == searxng_docker_memory_limit
