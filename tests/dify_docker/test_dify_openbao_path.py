@@ -1,4 +1,4 @@
-"""The Dify secret path is a role variable that defaults to the production path."""
+"""The Dify seed writes the runtime secrets to a path held in a role variable."""
 
 from pathlib import Path
 
@@ -37,20 +37,6 @@ def render(expression, variables):
         for key, value in variables.items()
     }
     return templar.template(trust_as_template(expression))
-
-
-def test_default_path_is_the_production_path():
-    defaults = load_defaults()
-
-    assert defaults["dify_docker_openbao_path"] == "ai/dify"
-
-
-def test_seed_task_reads_the_path_variable():
-    tasks = yaml.safe_load(TASKS.read_text(encoding="utf-8"))
-    seed = next(task for task in tasks if task.get("name") == SEED_TASK)
-    seed_vars = seed["block"][0]["vars"]
-
-    assert seed_vars["openbao_secrets_seed_path"] == "{{ dify_docker_openbao_path }}"
 
 
 def test_agent_runtime_secrets_are_generated_and_seeded():

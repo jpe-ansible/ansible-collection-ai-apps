@@ -41,10 +41,9 @@ def test_agent_trigger_urls_render_to_the_internal_compose_base():
         pattern, replacement, str(value)
     )
     env.filters["combine"] = lambda value, other: {**value, **other}
+    url_add = _task(_yaml(AGENT), URL_ADD)
     expression = _flat(
-        _task(_yaml(AGENT), URL_ADD)["ansible.builtin.set_fact"][
-            "dify_docker_rotation_patch_variables"
-        ]
+        url_add["ansible.builtin.set_fact"]["dify_docker_rotation_patch_variables"]
     )
     stored = {
         "id": "var-1",
@@ -66,6 +65,13 @@ def test_agent_trigger_urls_render_to_the_internal_compose_base():
             "ansible.builtin.set_fact"
         ]["dify_docker_rotation_agent_trigger_url_matches"]
     )
+    # The comparison is an exact string compare in which only the expected
+    # value is slash-stripped, so a stored trailing slash counts as a change.
+    assert (
+        "dify_docker_rotation_agent_trigger_url_var[0].value | default('', true)"
+        " == (dify_docker_internal_trigger_url | regex_replace('/+$', ''))"
+    ) in detection
+    assert url_add["when"] == "not dify_docker_rotation_agent_trigger_url_matches | bool"
     assert env.from_string(detection).render(
         dify_docker_rotation_agent_trigger_url_var=[{"value": internal}],
         dify_docker_internal_trigger_url=internal,

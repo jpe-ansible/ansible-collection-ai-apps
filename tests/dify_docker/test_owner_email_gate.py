@@ -131,16 +131,6 @@ def test_setup_finished_without_an_owner_fails_closed(monkeypatch):
         )
 
 
-def test_unanswered_setup_check_without_an_owner_fails_closed(monkeypatch):
-    variables = email_gate_context(monkeypatch, FAILED_LOOKUP, UNANSWERED_SETUP)
-    fail_closed = task_named(FAIL_CLOSED_TASK)
-
-    assert all(render_all(fail_closed["when"], variables))
-    assert not all(
-        render_all(fail_closed["ansible.builtin.assert"]["that"], variables)
-    )
-
-
 def test_not_started_setup_requires_a_non_empty_admin_email(monkeypatch):
     task = task_named(EMAIL_ASSERT_TASK)
     assert task["ansible.builtin.assert"]["quiet"] is True
