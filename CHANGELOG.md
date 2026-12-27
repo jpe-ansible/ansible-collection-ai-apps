@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.5](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.4...v0.7.5) (2026-12-27)
+
+
+### Bug Fixes
+
+* **searxng_docker:** run the container as the owner of its settings file ([#52](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/52)) ([61dafe4](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/61dafe4db07f746cdb90f310d189a40c1464459f))
+
 ## [0.7.4](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.3...v0.7.4) (2026-12-27)
 
 
