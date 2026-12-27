@@ -30,8 +30,8 @@
       ansible.builtin.set_fact:
         _compose: "{{ lookup('ansible.builtin.template', _compose_template) | from_yaml }}"
         _config: >-
-          {{ lookup('ansible.builtin.template', _config_template).split('\n', 1)[1]
-             | from_json }}
+          {{ lookup('ansible.builtin.template', _config_template)
+             | regex_replace('^#.*$', '', multiline=True) | from_json }}
 
     - name: Assert the gateway shares the tunnel namespace and provider allowlist
       ansible.builtin.assert:
