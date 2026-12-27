@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.6.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.5.0...v0.6.0) (2026-12-27)
+
+
+### Features
+
+* **docling_serve:** add the Docling Serve role ([#30](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/30)) ([18da61e](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/18da61ecec71bff428410846fdfe51e48bda36ab))
+* **llamaindex:** add the LlamaIndex role ([#31](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/31)) ([fe74a55](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/fe74a55fc9971a5b077e215aaf3461f0eeca1770))
+* **sim_docker:** add the Sim role ([#24](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/24)) ([4f3e03e](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/4f3e03e7525229aa4d5d877c586e9a2e7c872bcf))
+* **vpn_exit_docker:** require HTTP proxy authentication ([#32](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/32)) ([0ea28b6](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/0ea28b6081bce5769d448c2dbff019df670e118a))
+
+
+### Bug Fixes
+
+* **tests:** give the two role contract tests different file names ([#33](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/33)) ([f5a7a1d](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/f5a7a1dc7931aee510974f12473ef295ffa8543c))
+
 ## [0.5.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.4.1...v0.5.0) (2026-12-26)
 
 
