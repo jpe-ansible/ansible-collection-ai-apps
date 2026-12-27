@@ -6,6 +6,12 @@ use_default_settings:
 {% for engine in searxng_docker_engines_keep_only %}
       - {{ engine }}
 {% endfor %}
+# Upstream ships some of these engines switched off.
+engines:
+{% for engine in searxng_docker_engines_keep_only %}
+  - name: {{ engine }}
+    disabled: false
+{% endfor %}
 search:
   # `json` is what agents query (/search?format=json); upstream denies any
   # format that is not listed here.

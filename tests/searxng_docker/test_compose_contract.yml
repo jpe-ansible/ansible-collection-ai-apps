@@ -11,7 +11,7 @@
     _settings_template: "{{ playbook_dir }}/../../roles/searxng_docker/templates/settings.yml.j2"
     _pinned_image: >-
       ghcr.io/searxng/searxng:2026.12.12-24d2ed53d@sha256:2c7656ab9a5f6d50783c9345174d126c070de859ac784045b603b90db7effcd0
-    _expected_engines: ['duckduckgo', 'brave', 'wikipedia', 'github', 'stackoverflow', 'arxiv']
+    _expected_engines: ['brave', 'bing', 'github', 'stackoverflow', 'arxiv']
   tasks:
     - name: Render the Compose document
       ansible.builtin.set_fact:
@@ -64,8 +64,9 @@
         quiet: true
         that:
           - _settings_rendered.use_default_settings.engines.keep_only == _expected_engines
-          - _settings_rendered.use_default_settings.engines.keep_only | length == 6
+          - _settings_rendered.use_default_settings.engines.keep_only | length == 5
           - _custom_settings_rendered.use_default_settings.engines.keep_only == ['duckduckgo']
+          - "_custom_settings_rendered.engines == [{'name': 'duckduckgo', 'disabled': false}]"
           - _settings_rendered.search.formats == ['html', 'json']
           - "'json' in _settings_rendered.search.formats"
           - not (_settings_rendered.server.limiter | bool)
