@@ -1,6 +1,7 @@
 # next_ai_drawio_docker
 
-Deploys the Next AI Draw.io web interface and its Streamable HTTP MCP sidecar with Docker Compose. The web interface reads its model menu from the authenticated router catalog.
+Deploys the Next AI Draw.io web interface and its Streamable HTTP MCP sidecar with Docker Compose.
+The web interface reads its model menu from the authenticated router catalog.
 
 ```yaml
 - hosts: drawing_service

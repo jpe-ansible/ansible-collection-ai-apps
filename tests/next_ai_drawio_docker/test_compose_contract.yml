@@ -30,7 +30,13 @@
         _argument_specs: "{{ lookup('ansible.builtin.file', _argument_specs_path) | from_yaml }}"
         _defaults: "{{ lookup('ansible.builtin.file', _defaults_path) | from_yaml }}"
         _tasks: "{{ lookup('ansible.builtin.file', _tasks_path) | from_yaml }}"
-        _input_assertion: "{{ _tasks | selectattr('name', 'equalto', 'Require the router endpoint, key, and published ports') | first }}"
+
+    - name: Select the caller input assertion
+      ansible.builtin.set_fact:
+        _input_assertion: >-
+          {{ _tasks
+             | selectattr('name', 'equalto', 'Require the router endpoint, key, and published ports')
+             | first }}
 
     - name: Assert all caller inputs are required and validated
       ansible.builtin.assert:
