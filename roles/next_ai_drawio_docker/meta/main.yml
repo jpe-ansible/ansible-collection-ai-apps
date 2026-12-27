@@ -1,0 +1,26 @@
+---
+galaxy_info:
+  author: Jacob Evans
+  description: >-
+    Next AI Draw.io web UI with an isolated Streamable HTTP MCP sidecar,
+    connected to a configured OpenAI-compatible router.
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+  galaxy_tags:
+    - ai
+    - drawio
+    - mcp
+    - docker
+
+dependencies:
+  - role: jacobpevans.platform.docker_engine
+    docker_engine_configure_daemon_json: false
+
+collections:
+  - community.docker
+  - jacobpevans.llm_router
+  - jacobpevans.platform
