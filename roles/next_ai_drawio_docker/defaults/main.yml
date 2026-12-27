@@ -11,7 +11,6 @@ next_ai_drawio_docker_data_dir: /opt/next-ai-drawio
 next_ai_drawio_docker_web_service: next-ai-drawio
 next_ai_drawio_docker_mcp_service: next-ai-drawio-mcp
 next_ai_drawio_docker_restart_policy: unless-stopped
-next_ai_drawio_docker_listen_host: 0.0.0.0
 next_ai_drawio_docker_web_internal_port: 3000
 next_ai_drawio_docker_mcp_path: /mcp
 next_ai_drawio_docker_default_model: "{{ llm_router_primary_model }}"

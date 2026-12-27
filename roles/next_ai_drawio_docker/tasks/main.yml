@@ -2,12 +2,14 @@
 - name: Require the router endpoint, key, and published ports
   ansible.builtin.assert:
     that:
+      - next_ai_drawio_docker_listen_host | default('') | trim | length > 0
       - next_ai_drawio_docker_llm_base_url | default('') | trim | length > 0
       - next_ai_drawio_docker_llm_api_key | default('') | trim | length > 0
       - next_ai_drawio_docker_web_port is defined
       - next_ai_drawio_docker_mcp_port is defined
     fail_msg: >-
-      next_ai_drawio_docker_llm_base_url, next_ai_drawio_docker_llm_api_key,
+      next_ai_drawio_docker_listen_host, next_ai_drawio_docker_llm_base_url,
+      next_ai_drawio_docker_llm_api_key,
       next_ai_drawio_docker_web_port, and next_ai_drawio_docker_mcp_port must be
       supplied before Next AI Draw.io can be deployed.
     quiet: true

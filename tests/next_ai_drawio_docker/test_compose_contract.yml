@@ -11,13 +11,44 @@
     llm_router_mcp_next_ai_drawio_allowed_tools:
       - create_diagram
       - export_diagram
+    next_ai_drawio_docker_listen_host: 127.0.0.1
     next_ai_drawio_docker_llm_base_url: https://router.example.test/v1
     next_ai_drawio_docker_llm_api_key: test-router-key
     next_ai_drawio_docker_web_port: 3100
     next_ai_drawio_docker_mcp_port: 3200
+    _argument_specs_path: >-
+      {{ playbook_dir }}/../../roles/next_ai_drawio_docker/meta/argument_specs.yml
+    _defaults_path: >-
+      {{ playbook_dir }}/../../roles/next_ai_drawio_docker/defaults/main.yml
+    _tasks_path: >-
+      {{ playbook_dir }}/../../roles/next_ai_drawio_docker/tasks/main.yml
     _template: >-
       {{ playbook_dir }}/../../roles/next_ai_drawio_docker/templates/docker-compose.yml.j2
   tasks:
+    - name: Read the role input contract
+      ansible.builtin.set_fact:
+        _argument_specs: "{{ lookup('ansible.builtin.file', _argument_specs_path) | from_yaml }}"
+        _defaults: "{{ lookup('ansible.builtin.file', _defaults_path) | from_yaml }}"
+        _tasks: "{{ lookup('ansible.builtin.file', _tasks_path) | from_yaml }}"
+        _input_assertion: "{{ _tasks | selectattr('name', 'equalto', 'Require the router endpoint, key, and published ports') | first }}"
+
+    - name: Assert all caller inputs are required and validated
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - _argument_specs.argument_specs.main.options.next_ai_drawio_docker_listen_host.required | bool
+          - _argument_specs.argument_specs.main.options.next_ai_drawio_docker_llm_base_url.required | bool
+          - _argument_specs.argument_specs.main.options.next_ai_drawio_docker_llm_api_key.required | bool
+          - _argument_specs.argument_specs.main.options.next_ai_drawio_docker_web_port.required | bool
+          - _argument_specs.argument_specs.main.options.next_ai_drawio_docker_mcp_port.required | bool
+          - "'next_ai_drawio_docker_listen_host' not in _defaults"
+          - _input_assertion['ansible.builtin.assert'].that | length == 5
+          - "'next_ai_drawio_docker_listen_host' in _input_assertion['ansible.builtin.assert'].fail_msg"
+          - "'next_ai_drawio_docker_llm_base_url' in _input_assertion['ansible.builtin.assert'].fail_msg"
+          - "'next_ai_drawio_docker_llm_api_key' in _input_assertion['ansible.builtin.assert'].fail_msg"
+          - "'next_ai_drawio_docker_web_port' in _input_assertion['ansible.builtin.assert'].fail_msg"
+          - "'next_ai_drawio_docker_mcp_port' in _input_assertion['ansible.builtin.assert'].fail_msg"
+
     - name: Render the Compose document
       ansible.builtin.set_fact:
         _rendered: "{{ lookup('ansible.builtin.template', _template) | from_yaml }}"
@@ -28,7 +59,7 @@
         that:
           - _rendered.services['next-ai-drawio'].image == next_ai_drawio_docker_web_image
           - _rendered.services['next-ai-drawio'].container_name == 'next-ai-drawio'
-          - _rendered.services['next-ai-drawio'].ports == ['0.0.0.0:3100:3000']
+          - _rendered.services['next-ai-drawio'].ports == ['127.0.0.1:3100:3000']
           - _rendered.services['next-ai-drawio'].environment.AI_MODEL == 'local-test-model'
           - _rendered.services['next-ai-drawio'].environment.OPENAI_BASE_URL == next_ai_drawio_docker_llm_base_url
 
@@ -37,7 +68,7 @@
         quiet: true
         that:
           - _rendered.services['next-ai-drawio-mcp'].image == next_ai_drawio_docker_mcp_image
-          - _rendered.services['next-ai-drawio-mcp'].ports == ['0.0.0.0:3200:3200']
+          - _rendered.services['next-ai-drawio-mcp'].ports == ['127.0.0.1:3200:3200']
           - _rendered.services['next-ai-drawio-mcp'].read_only | bool
           - _rendered.services['next-ai-drawio-mcp'].cap_drop == ['ALL']
           - _rendered.services['next-ai-drawio-mcp'].command | select('equalto', 'create_diagram') | list | length == 1

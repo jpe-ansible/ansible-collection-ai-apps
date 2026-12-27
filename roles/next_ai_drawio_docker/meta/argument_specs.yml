@@ -47,7 +47,7 @@ argument_specs:
       next_ai_drawio_docker_listen_host:
         description: Host interface used for both published ports.
         type: str
-        default: 0.0.0.0
+        required: true
       next_ai_drawio_docker_web_internal_port:
         description: Container port used by the web interface.
         type: int
