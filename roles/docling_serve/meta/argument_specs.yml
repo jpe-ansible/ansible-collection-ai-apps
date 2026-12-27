@@ -1,0 +1,40 @@
+---
+argument_specs:
+  main:
+    short_description: Run docling-serve with Docker Compose
+    description: >-
+      Deploys a document content extraction service with Docker Compose and
+      checks its health endpoint.
+    options:
+      docling_serve_image:
+        description: Pinned docling-serve image reference.
+        type: str
+        default: quay.io/docling-project/docling-serve:v1.38.1
+      docling_serve_container_name:
+        description: Container name used by Docker Compose.
+        type: str
+        default: docling-serve
+      docling_serve_restart_policy:
+        description: Docker restart policy for the service.
+        type: str
+        default: unless-stopped
+      docling_serve_data_dir:
+        description: Directory containing the rendered Compose file.
+        type: path
+        default: /opt/docling-serve
+      docling_serve_port:
+        description: Host and container port used by the service.
+        type: int
+        required: true
+      docling_serve_enable_remote_services:
+        description: Allow the service to use remote model endpoints.
+        type: bool
+        default: true
+      docling_serve_allow_custom_vlm_config:
+        description: Accept request-supplied vision-language configuration.
+        type: bool
+        default: true
+      docling_serve_enable_ui:
+        description: Enable the upstream browser interface.
+        type: bool
+        default: false

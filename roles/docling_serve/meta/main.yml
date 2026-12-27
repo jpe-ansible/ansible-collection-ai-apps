@@ -1,0 +1,25 @@
+---
+galaxy_info:
+  author: Jacob Evans
+  description: >-
+    Document content extraction (PDF and office formats to Markdown with
+    layout, table structure, and OCR) using Docker Compose.
+  license: Apache-2.0
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+  galaxy_tags:
+    - ai
+    - ocr
+    - docling
+    - docker
+
+dependencies:
+  - role: jacobpevans.platform.docker_engine
+    docker_engine_configure_daemon_json: true
+
+collections:
+  - community.docker
+  - jacobpevans.platform
