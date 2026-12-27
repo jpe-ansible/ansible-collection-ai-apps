@@ -1,0 +1,83 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy Next AI Draw.io with its Streamable HTTP MCP service
+    description: >-
+      Runs the Next AI Draw.io web interface and its MCP sidecar with Docker
+      Compose. The caller supplies the router endpoint, key and published ports.
+    options:
+      next_ai_drawio_docker_web_image:
+        description: Pinned Next AI Draw.io web image.
+        type: str
+        default: >-
+          ghcr.io/dayuanjiang/next-ai-draw-io:0.5.1@sha256:e393f1d4d208c523716ce7455cf6f774a1d9b90fe551adae6691afd4e390141b
+      next_ai_drawio_docker_mcp_image:
+        description: Image tag assigned to the locally built MCP service.
+        type: str
+        default: next-ai-drawio-mcp:4.2.2-0.4.15
+      next_ai_drawio_docker_mcp_base_image:
+        description: Pinned base image used to build the MCP service.
+        type: str
+        default: >-
+          ghcr.io/supercorp-ai/supergateway:4.2.2@sha256:5fd78fb79ffce27812313e5da9b3b3d0bc034267e131961f1140f4a4e0179d3a
+      next_ai_drawio_docker_mcp_package:
+        description: MCP server package installed into the sidecar image.
+        type: str
+        default: '@next-ai-drawio/mcp-server@0.4.15'
+      next_ai_drawio_docker_mcp_bin:
+        description: Executable path installed in the MCP image.
+        type: path
+        default: /opt/next-ai-drawio-mcp/bin/next-ai-drawio-mcp
+      next_ai_drawio_docker_data_dir:
+        description: Docker Compose project directory.
+        type: path
+        default: /opt/next-ai-drawio
+      next_ai_drawio_docker_web_service:
+        description: Compose service name for the web interface.
+        type: str
+        default: next-ai-drawio
+      next_ai_drawio_docker_mcp_service:
+        description: Compose service name for the MCP sidecar.
+        type: str
+        default: next-ai-drawio-mcp
+      next_ai_drawio_docker_restart_policy:
+        description: Restart policy applied to both services.
+        type: str
+        default: unless-stopped
+      next_ai_drawio_docker_listen_host:
+        description: Host interface used for both published ports.
+        type: str
+        required: true
+      next_ai_drawio_docker_web_internal_port:
+        description: Container port used by the web interface.
+        type: int
+        default: 3000
+      next_ai_drawio_docker_mcp_path:
+        description: Path served by the Streamable HTTP MCP sidecar.
+        type: str
+        default: /mcp
+      next_ai_drawio_docker_default_model:
+        description: Default model selected from the router catalog.
+        type: str
+        default: '{{ llm_router_primary_model }}'
+      next_ai_drawio_docker_model_menu:
+        description: Comma-separated model menu rendered for the web interface.
+        type: str
+        default: '{{ next_ai_drawio_docker_default_model }}'
+      next_ai_drawio_docker_llm_base_url:
+        description: OpenAI-compatible router base URL used by the web interface.
+        type: str
+        required: true
+      next_ai_drawio_docker_llm_api_key:
+        description: Router API key used to read the model catalog and by the web interface.
+        type: str
+        required: true
+        no_log: true
+      next_ai_drawio_docker_web_port:
+        description: Caller-assigned host port for the web interface.
+        type: int
+        required: true
+      next_ai_drawio_docker_mcp_port:
+        description: Caller-assigned host port for the MCP sidecar.
+        type: int
+        required: true
