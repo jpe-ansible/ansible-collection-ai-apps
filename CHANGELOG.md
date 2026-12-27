@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.0...v0.7.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **langgraph:** build the prompt catalog in check mode ([#40](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/40)) ([2409e31](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/2409e31efb970edeba5178bc6d9cf5594259e552))
+
 ## [0.7.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.6.0...v0.7.0) (2026-12-27)
 
 

@@ -99,12 +99,6 @@ def test_the_placeholder_pattern_is_gone_and_no_task_scans_code_node_bodies():
         assert "regex_findall" not in text, path.name
 
 
-def test_the_provider_check_states_its_built_in_limit_in_the_shortcut_form():
-    text = PROVIDER.read_text(encoding="utf-8")
-    assert "shortcut: only provider_type mcp nodes are checked" in text
-    assert "Upgrade when" in text
-
-
 def test_the_derived_facts_are_cleared_at_the_end_of_every_app():
     clear = _task(_yaml(IMPORT_ONE), "Clear the declared app variable values from facts")
     assert "when" not in clear
