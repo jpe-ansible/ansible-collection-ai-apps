@@ -5,6 +5,8 @@ services:
     image: {{ searxng_docker_image }}
     container_name: {{ searxng_docker_container_name }}
     restart: {{ searxng_docker_restart_policy }}
+    # The owner of settings.yml; without capabilities root could not read the file.
+    user: "{{ searxng_docker_uid }}:{{ searxng_docker_uid }}"
     cap_drop:
       - ALL
     security_opt:

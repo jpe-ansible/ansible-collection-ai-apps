@@ -52,8 +52,8 @@ argument_specs:
         default: 256
       searxng_docker_uid:
         description: >-
-          User and group id that owns the settings file; the upstream image
-          runs SearXNG as this user.
+          User and group id that owns the settings file and runs the
+          container.
         type: int
         default: 977
       searxng_docker_engines_keep_only:

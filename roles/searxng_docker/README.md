@@ -29,7 +29,7 @@ SearXNG's limiter is off. The play checks `/healthz` after the container has sta
 | `searxng_docker_port` | `8080` | Port on the host |
 | `searxng_docker_memory_limit` | `1g` | Memory limit |
 | `searxng_docker_pids_limit` | `256` | Process limit |
-| `searxng_docker_uid` | `977` | Owner of `settings.yml`, the user of the image |
+| `searxng_docker_uid` | `977` | Owner of `settings.yml` and user of the container |
 | `searxng_docker_engines_keep_only` | six engines | Engines to query; all others are dropped |
 | `searxng_docker_secret_key` | empty | Secret key of the server; required |
 | `searxng_docker_proxy_url` | empty | Proxy for engine requests and image pulls; required |
