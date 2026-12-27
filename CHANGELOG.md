@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.3](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.2...v0.7.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **langgraph:** report a change only when a container changes ([#46](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/46)) ([f4a8cd8](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/f4a8cd823aa96bb0b2c6cf92562b04c5fdb66bc4))
+
 ## [0.7.2](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.1...v0.7.2) (2026-12-27)
 
 
