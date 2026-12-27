@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.4](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.3...v0.7.4) (2026-12-27)
+
+
+### Bug Fixes
+
+* **renovate:** track every version pin ([#49](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/49)) ([e483a40](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/e483a406a41bb3714d229154a090432be9ea75d2))
+
 ## [0.7.3](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.2...v0.7.3) (2026-12-27)
 
 
