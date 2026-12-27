@@ -12,7 +12,6 @@ license:
 dependencies:
   community.docker: "*"
   community.hashi_vault: "*"
-  jacobpevans.llm_router: "*"
 tags:
   - ansible
   - infrastructure
