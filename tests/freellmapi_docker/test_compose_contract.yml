@@ -14,7 +14,6 @@
     freellmapi_docker_proton_wg_endpoint_ip: "{{ freellmapi_docker_proton_wg_peer_endpoint.rsplit(':', 1)[0] | trim }}"
     freellmapi_docker_proton_wg_endpoint_port: >-
       {{ freellmapi_docker_proton_wg_peer_endpoint.rsplit(':', 1)[1] | trim }}
-    freellmapi_docker_groq_api_key: test-groq-key
     freellmapi_docker_api_key: test-client-key
     freellmapi_docker_encryption_key: test-encryption-key
     _compose_template: >-
@@ -22,6 +21,11 @@
     _config_template: >-
       {{ playbook_dir }}/../../roles/freellmapi_docker/templates/freellmapi.config.json.j2
   tasks:
+    - name: Set the keyed provider test credential
+      ansible.builtin.set_fact:
+        freellmapi_docker_groq_api_key: test-groq-key
+      no_log: true
+
     - name: Build the declarative provider keys list
       ansible.builtin.set_fact:
         freellmapi_docker_declarative_keys: >-
