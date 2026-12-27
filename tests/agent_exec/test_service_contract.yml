@@ -32,7 +32,10 @@
 
     - name: Select the caller input assertion
       ansible.builtin.set_fact:
-        _input_assertion: "{{ _tasks | selectattr('name', 'equalto', 'Require the telemetry endpoint, model endpoints, and API key') | first }}"
+        _input_assertion: >-
+          {{ _tasks
+             | selectattr('name', 'equalto', 'Require the telemetry endpoint, model endpoints, and API key')
+             | first }}
 
     - name: Render the service and tracing bootstrap
       ansible.builtin.set_fact:
