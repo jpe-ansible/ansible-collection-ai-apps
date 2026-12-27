@@ -17,15 +17,19 @@
     freellmapi_docker_groq_api_key: test-groq-key
     freellmapi_docker_api_key: test-client-key
     freellmapi_docker_encryption_key: test-encryption-key
-    freellmapi_docker_declarative_keys: >-
-      {{ freellmapi_docker_declarative_keyed_providers
-         | rejectattr('key', 'equalto', '') | list
-         + freellmapi_docker_declarative_anonymous_providers }}
     _compose_template: >-
       {{ playbook_dir }}/../../roles/freellmapi_docker/templates/docker-compose.yml.j2
     _config_template: >-
       {{ playbook_dir }}/../../roles/freellmapi_docker/templates/freellmapi.config.json.j2
   tasks:
+    - name: Build the declarative provider keys list
+      ansible.builtin.set_fact:
+        freellmapi_docker_declarative_keys: >-
+          {{ freellmapi_docker_declarative_keyed_providers
+             | rejectattr('key', 'equalto', '') | list
+             + freellmapi_docker_declarative_anonymous_providers }}
+      no_log: true
+
     - name: Render the Compose and provider documents
       ansible.builtin.set_fact:
         _compose: "{{ lookup('ansible.builtin.template', _compose_template) | from_yaml }}"
