@@ -18,6 +18,13 @@
         vpn_exit_docker_address: 192.0.2.2/32,2001:db8::2/128
         vpn_exit_docker_peer_endpoint: "198.51.100.7:51820"
 
+    - name: Require both HTTP proxy credentials at Compose startup
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - _vpn.services.vpn.environment[item].startswith('${' ~ item ~ ':?')
+      loop: [HTTPPROXY_USER, HTTPPROXY_PASSWORD]
+
     - name: Assert the indexer has the tunnel's network and no other
       ansible.builtin.assert:
         quiet: true

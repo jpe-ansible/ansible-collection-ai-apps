@@ -21,6 +21,15 @@ argument_specs:
         description: Port of the HTTP proxy on the host.
         type: int
         default: 8888
+      vpn_exit_docker_proxy_user:
+        description: User for the HTTP proxy.
+        type: str
+        required: true
+      vpn_exit_docker_proxy_password:
+        description: Password for the HTTP proxy.
+        type: str
+        required: true
+        no_log: true
       vpn_exit_docker_image_proxy_url:
         description: Proxy the Docker daemon pulls images through; empty pulls directly.
         type: str

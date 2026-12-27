@@ -1,0 +1,23 @@
+---
+- name: Verify caller-supplied registry data is rendered
+  hosts: localhost
+  gather_facts: false
+  vars:
+    _template: "{{ playbook_dir }}/../../roles/llamaindex/templates/registry.json.j2"
+    llamaindex_registry:
+      vector_db_ports:
+        qdrant_http: 6333
+      service_ports:
+        example_api: 8080
+  tasks:
+    - name: Render the registry template
+      ansible.builtin.set_fact:
+        _registry: "{{ lookup('ansible.builtin.template', _template) | from_json }}"
+
+    - name: Assert caller data is preserved in the generated document
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - _registry.generated_by == 'ansible role llamaindex'
+          - _registry.vector_db_ports == llamaindex_registry.vector_db_ports
+          - _registry.service_ports == llamaindex_registry.service_ports

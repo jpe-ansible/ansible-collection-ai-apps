@@ -22,4 +22,6 @@ services:
       WIREGUARD_ENDPOINT_PORT: "{{ vpn_exit_docker_peer_endpoint.split(':')[1] }}"
       WIREGUARD_ALLOWED_IPS: 0.0.0.0/0
       HTTPPROXY: "on"
+      HTTPPROXY_USER: "${HTTPPROXY_USER:?HTTPPROXY_USER must be set}"
+      HTTPPROXY_PASSWORD: "${HTTPPROXY_PASSWORD:?HTTPPROXY_PASSWORD must be set}"
       FIREWALL_INPUT_PORTS: "8888"
