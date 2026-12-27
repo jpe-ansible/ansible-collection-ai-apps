@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.6](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.5...v0.7.6) (2026-12-27)
+
+
+### Bug Fixes
+
+* **searxng_docker:** switch on every listed engine ([#55](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/55)) ([bdd248a](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/bdd248ae2bf37d2e018d88bb0847410e16447d8e))
+
 ## [0.7.5](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.4...v0.7.5) (2026-12-27)
 
 
