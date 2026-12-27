@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.1...v0.7.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **langgraph:** fetch the prompt catalog over git ([#43](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/43)) ([e4ad4a2](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/e4ad4a218593f800ea4ccb74079b3651a3bce7ac))
+
 ## [0.7.1](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.0...v0.7.1) (2026-12-27)
 
 
