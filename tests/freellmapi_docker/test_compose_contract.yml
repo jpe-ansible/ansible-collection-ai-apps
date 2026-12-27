@@ -45,4 +45,4 @@
           - _compose.services.freellmapi.network_mode == 'service:gluetun'
           - _compose.services.freellmapi.ports is not defined
           - _compose.services.freellmapi.dns == ['127.0.0.1']
-          - _config.keys | map(attribute='platform') | list == ['groq', 'ovh', 'aihorde']
+          - _config['keys'] | map(attribute='platform') | list == ['groq', 'ovh', 'aihorde']
