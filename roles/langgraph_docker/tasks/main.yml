@@ -35,6 +35,8 @@
   run_once: true
   register: langgraph_docker_prompts_build
   changed_when: false
+  # The next step reads the built path, so check mode builds it too.
+  check_mode: false
 
 - name: Load the LangGraph system prompt from the immutable catalog
   ansible.builtin.set_fact:
