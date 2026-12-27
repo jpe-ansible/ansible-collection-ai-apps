@@ -8,6 +8,7 @@
     ansible_become: false
     ansible_managed: Ansible managed
     agent_exec_otel_endpoint: https://otel.example.test
+    agent_exec_api_key: test-agent-key
     agent_exec_model_large_base_url: https://large.example.test/v1
     agent_exec_model_light_base_url: https://light.example.test/v1
     agent_exec_model_light: openai/test-light
@@ -15,25 +16,43 @@
       {{ playbook_dir }}/../../roles/agent_exec/templates/agent-exec.service.j2
     _bootstrap_template: >-
       {{ playbook_dir }}/../../roles/agent_exec/templates/otel_bootstrap.py.j2
+    _defaults_path: >-
+      {{ playbook_dir }}/../../roles/agent_exec/defaults/main.yml
+    _tasks_path: >-
+      {{ playbook_dir }}/../../roles/agent_exec/tasks/main.yml
     _argument_specs_path: >-
       {{ playbook_dir }}/../../roles/agent_exec/meta/argument_specs.yml
   tasks:
     - name: Read the role argument specification
       ansible.builtin.set_fact:
         _argument_specs: "{{ lookup('ansible.builtin.file', _argument_specs_path) | from_yaml }}"
+        _defaults: "{{ lookup('ansible.builtin.file', _defaults_path) | from_yaml }}"
+        _tasks: "{{ lookup('ansible.builtin.file', _tasks_path) | from_yaml }}"
+
+    - name: Select the caller input assertion
+      ansible.builtin.set_fact:
+        _input_assertion: "{{ _tasks | selectattr('name', 'equalto', 'Require the telemetry endpoint, model endpoints, and API key') | first }}"
 
     - name: Render the service and tracing bootstrap
       ansible.builtin.set_fact:
         _service: "{{ lookup('ansible.builtin.template', _service_template) }}"
         _bootstrap: "{{ lookup('ansible.builtin.template', _bootstrap_template) }}"
 
-    - name: Assert caller endpoints are required
+    - name: Assert caller endpoints and key are required without a key default
       ansible.builtin.assert:
         quiet: true
         that:
           - _argument_specs.argument_specs.main.options.agent_exec_otel_endpoint.required | bool
           - _argument_specs.argument_specs.main.options.agent_exec_model_large_base_url.required | bool
           - _argument_specs.argument_specs.main.options.agent_exec_model_light_base_url.required | bool
+          - _argument_specs.argument_specs.main.options.agent_exec_api_key.required | bool
+          - _argument_specs.argument_specs.main.options.agent_exec_api_key.no_log | bool
+          - "'agent_exec_api_key' not in _defaults"
+          - _input_assertion['ansible.builtin.assert'].that | length == 4
+          - "'agent_exec_otel_endpoint' in _input_assertion['ansible.builtin.assert'].fail_msg"
+          - "'agent_exec_model_large_base_url' in _input_assertion['ansible.builtin.assert'].fail_msg"
+          - "'agent_exec_model_light_base_url' in _input_assertion['ansible.builtin.assert'].fail_msg"
+          - "'agent_exec_api_key' in _input_assertion['ansible.builtin.assert'].fail_msg"
 
     - name: Assert caller endpoints reach the service and trace exporter
       ansible.builtin.assert:
@@ -42,4 +61,5 @@
           - "'Environment=OTEL_EXPORTER_OTLP_ENDPOINT=https://otel.example.test' in _service"
           - "'Environment=AGENT_EXEC_MODEL_LARGE_BASE_URL=https://large.example.test/v1' in _service"
           - "'Environment=AGENT_EXEC_MODEL_LIGHT_BASE_URL=https://light.example.test/v1' in _service"
+          - "'Environment=OPENAI_API_KEY=test-agent-key' in _service"
           - "'OTLPSpanExporter(endpoint=\"https://otel.example.test/v1/traces\")' in _bootstrap"

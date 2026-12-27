@@ -3,6 +3,19 @@
 # LangChain entry point. The placeholder entry point is deployed once so later
 # converges do not overwrite user code.
 
+- name: Require the telemetry endpoint, model endpoints, and API key
+  ansible.builtin.assert:
+    that:
+      - agent_exec_otel_endpoint | default('') | trim | length > 0
+      - agent_exec_model_large_base_url | default('') | trim | length > 0
+      - agent_exec_model_light_base_url | default('') | trim | length > 0
+      - agent_exec_api_key | default('') | trim | length > 0
+    fail_msg: >-
+      agent_exec_otel_endpoint, agent_exec_model_large_base_url,
+      agent_exec_model_light_base_url, and agent_exec_api_key must be
+      supplied before the agent service can be configured.
+    quiet: true
+
 - name: Load the fabric model registry
   ansible.builtin.include_role:
     name: jacobpevans.llm_router.llm_router
@@ -77,6 +90,7 @@
     owner: root
     group: root
     mode: "0644"
+  no_log: true
   notify: Restart agent-exec
 
 - name: Enable and start the agent-exec service

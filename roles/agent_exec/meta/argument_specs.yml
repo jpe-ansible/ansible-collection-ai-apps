@@ -54,7 +54,7 @@ argument_specs:
       agent_exec_api_key:
         description: OpenAI-compatible API key supplied to both model clients.
         type: str
-        default: sk-noauth
+        required: true
         no_log: true
       agent_exec_otel_endpoint:
         description: OTLP/HTTP base endpoint used for trace export.

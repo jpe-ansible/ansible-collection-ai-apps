@@ -25,7 +25,7 @@ logging.basicConfig(
 log = logging.getLogger("agent-exec")
 
 INTERVAL = int(os.environ.get("AGENT_EXEC_INTERVAL_SECONDS", "900"))
-API_KEY = os.environ.get("OPENAI_API_KEY", "sk-noauth")
+API_KEY = os.environ["OPENAI_API_KEY"]
 
 # (tier label, model name, base URL) — both tiers stay exercised every cycle.
 TIERS = [

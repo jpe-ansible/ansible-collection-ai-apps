@@ -33,5 +33,3 @@ agent_exec_model_large: "openai/default"
 agent_exec_model_light: >-
   openai/{{ (llm_router_light_models | rejectattr('embedding', 'defined')
              | first).client_model_id }}
-# OpenAI-compatible API key for both model endpoints.
-agent_exec_api_key: "sk-noauth"
