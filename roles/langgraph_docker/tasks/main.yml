@@ -136,11 +136,6 @@
     project_src: "{{ langgraph_docker_data_dir }}"
     state: present
     build: always
-  register: langgraph_docker_compose_result
-  changed_when: >-
-    (langgraph_docker_compose_result.actions | default([]))
-    | selectattr('status', 'in', ['Creating', 'Recreating', 'Pulling', 'Building'])
-    | list | length > 0
   no_log: true
 
 # =============================================================================
