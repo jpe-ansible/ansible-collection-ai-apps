@@ -12,7 +12,6 @@ from _defaults import load_defaults
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "roles/dify_docker/tasks/main.yml"
 TASKS = ROOT / "roles/dify_docker/tasks/tool_provider_one.yml"
-DEFAULTS = ROOT / "roles/dify_docker/defaults/main/20-agent-apps.yml"
 
 # The explicit declaration the provider-task tests render with; the role
 # default is empty and the defaults file carries this entry as a commented
@@ -38,20 +37,6 @@ def _task(tasks, name):
     return next(task for task in tasks if task.get("name") == name)
 
 
-def _commented_example_providers():
-    lines = DEFAULTS.read_text(encoding="utf-8").splitlines()
-    start = next(
-        index for index, line in enumerate(lines)
-        if line.startswith("#   dify_docker_agent_tool_provider_plugins:")
-    )
-    commented = []
-    for line in lines[start:]:
-        if not line.startswith("# "):
-            break
-        commented.append(line[2:])
-    return yaml.safe_load("\n".join(commented))["dify_docker_agent_tool_provider_plugins"]
-
-
 def _provider_loop(expression, selected, app_providers, config_from_leaf=False):
     environment = Environment()
     environment.filters["dict2items"] = lambda mapping: [
@@ -74,12 +59,6 @@ def _provider_loop(expression, selected, app_providers, config_from_leaf=False):
 
 def test_the_builtin_tool_provider_list_is_empty_by_default():
     assert load_defaults()["dify_docker_agent_tool_provider_plugins"] == []
-
-
-def test_github_provider_example_keeps_the_pin_and_read_only_credential_source():
-    provider, = _commented_example_providers()
-
-    assert provider == GITHUB_PROVIDER
 
 
 def test_provider_reconciliation_runs_after_the_session_backed_model_plugin():

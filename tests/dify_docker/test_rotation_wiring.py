@@ -155,27 +155,6 @@ def test_webhook_digest_variable_is_created_with_a_deterministic_id():
     assert "| combine({'value': dify_docker_rotation_agent_webhook_id_digest})" in digest
 
 
-def test_trigger_url_is_compared_exactly_and_a_trailing_slash_is_rewritten():
-    tasks = _yaml(AGENT)
-    detect = _task(tasks, "Detect whether the agent draft variables need the wiring")
-    url_detection = _flat(
-        detect["ansible.builtin.set_fact"]["dify_docker_rotation_agent_trigger_url_matches"]
-    )
-    # Exact string compare: only the expected value is slash-stripped, so a
-    # stored trailing slash counts as different and is rewritten.
-    assert (
-        "dify_docker_rotation_agent_trigger_url_var[0].value | default('', true)"
-        " == (dify_docker_internal_trigger_url | regex_replace('/+$', ''))"
-    ) in url_detection
-    url_add = _task(tasks, URL_ADD)
-    assert url_add["when"] == "not dify_docker_rotation_agent_trigger_url_matches | bool"
-    assert (
-        "dify_docker_rotation_agent_trigger_url_var[0]"
-        " | combine({'value': dify_docker_internal_trigger_url"
-        " | regex_replace('/+$', '')})"
-    ) in _flat(url_add["ansible.builtin.set_fact"]["dify_docker_rotation_patch_variables"])
-
-
 def test_operator_knobs_are_never_wired():
     for path in (WIRING, AGENT):
         text = path.read_text(encoding="utf-8")

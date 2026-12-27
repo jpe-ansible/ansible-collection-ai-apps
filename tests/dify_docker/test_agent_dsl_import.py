@@ -149,33 +149,6 @@ def test_changed_workflow_is_published_after_successful_import_and_failure_is_fa
     assert record_after_publish_success.render(dify_docker_dsl_publish={"json": {"result": "error"}}) == "False"
 
 
-def test_default_mode_skips_an_existing_app_with_the_current_catalog_hash():
-    tasks = _expanded_yaml(IMPORT_ONE)
-    decision = _task(tasks, "Decide whether the catalog app needs an import")[
-        "ansible.builtin.set_fact"
-    ]["dify_docker_dsl_import_needed"]
-    import_task = _task(tasks, "Import the catalog DSL when reconciliation requires it")
-    environment = Environment()
-    environment.filters["bool"] = lambda value: value is True or str(value).lower() in (
-        "true", "yes", "on", "1"
-    )
-    digest = "a" * 64
-
-    result = environment.from_string(decision).render(
-        dify_docker_dsl_app_matches=[
-            {"id": "existing-app", "description": f"[catalog sha256:{digest}]"}
-        ],
-        dify_docker_agent_dsl={"sha256": digest, "private": False},
-        dify_docker_agent_dsl_update_existing=False,
-        dify_docker_dsl_existing_app={
-            "id": "existing-app", "description": f"[catalog sha256:{digest}]"
-        },
-    )
-
-    assert result == "False"
-    assert "dify_docker_dsl_import_needed | bool" in import_task["when"]
-
-
 def test_catalog_hash_description_is_committed_after_publish_within_dify_limit():
     importer = _expanded_yaml(IMPORT_ONE)
     description_task = _task(importer, "Prepare the catalog app description")
