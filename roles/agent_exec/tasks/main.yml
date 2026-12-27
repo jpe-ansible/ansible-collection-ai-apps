@@ -83,6 +83,16 @@
     force: false # never clobber the user's real agent code on re-converge
   notify: Restart agent-exec
 
+- name: Write the agent API key to a root-only environment file
+  ansible.builtin.copy:
+    content: "OPENAI_API_KEY={{ agent_exec_api_key }}\n"
+    dest: "/etc/{{ agent_exec_service }}.env"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  notify: Restart agent-exec
+
 - name: Deploy the agent-exec systemd unit
   ansible.builtin.template:
     src: agent-exec.service.j2
@@ -90,7 +100,6 @@
     owner: root
     group: root
     mode: "0644"
-  no_log: true
   notify: Restart agent-exec
 
 - name: Enable and start the agent-exec service
