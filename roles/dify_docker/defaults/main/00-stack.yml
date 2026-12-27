@@ -84,6 +84,7 @@ dify_docker_gunicorn_keep_alive: 10
 # Dify 1.19.0's compose needs Docker Compose 2.35.0+ so root .env overrides take
 # precedence when resolving service defaults; the role asserts the deployed
 # plugin meets this before rendering the stack.
+# renovate: ignore — the lowest version that works, not an installed one
 dify_docker_compose_min_version: "2.35.0"
 
 # Database identity. POSTGRES_USER is created as the superuser of its own DB,
