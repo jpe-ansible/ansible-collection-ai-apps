@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.6.0...v0.7.0) (2026-12-27)
+
+
+### Features
+
+* add the freellmapi_docker role ([#28](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/28)) ([cf96ae2](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/cf96ae260fbc413443441966b0baf0caad3215f9))
+* add the next_ai_drawio_docker role ([#27](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/27)) ([8521b47](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/8521b47aba1e6d09218d12800298202bc42f2d5e))
+
 ## [0.6.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.5.0...v0.6.0) (2026-12-27)
 
 
