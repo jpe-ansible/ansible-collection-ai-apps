@@ -1,0 +1,41 @@
+---
+- name: Verify caller-supplied index configuration is rendered
+  hosts: localhost
+  gather_facts: false
+  vars:
+    _role_dir: "{{ playbook_dir }}/../../roles/llamaindex"
+    llamaindex_qdrant_host: qdrant.example.test
+    llamaindex_qdrant_port: 6333
+    llamaindex_qdrant_api_key: test-qdrant-key
+    llamaindex_qdrant_collection: documents
+    llamaindex_router_base_url: https://embeddings.example.test/v1
+    llamaindex_router_api_key: test-embedding-key
+    llamaindex_sources:
+      - name: product-docs
+        url: https://docs.example.test/llms-full.txt
+        required: true
+  tasks:
+    - name: Load role defaults
+      ansible.builtin.include_vars:
+        file: "{{ _role_dir }}/defaults/main.yml"
+
+    - name: Render the index configuration
+      ansible.builtin.set_fact:
+        _config: >-
+          {{ lookup('ansible.builtin.template', _role_dir ~ '/templates/llamaindex-config.yaml.j2') | from_yaml }}
+      no_log: true
+
+    - name: Assert endpoint, collection, and source values
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - _config.qdrant.host == llamaindex_qdrant_host
+          - _config.qdrant.port == llamaindex_qdrant_port
+          - _config.qdrant.api_key == llamaindex_qdrant_api_key
+          - _config.embeddings.base_url == llamaindex_router_base_url
+          - _config.embeddings.api_key == llamaindex_router_api_key
+          - _config.index.collection == llamaindex_qdrant_collection
+          - _config.index.sources[0].name == 'product-docs'
+          - _config.index.sources[0].required
+          - _config.index.sources[0].url == llamaindex_sources[0].url
+      no_log: true

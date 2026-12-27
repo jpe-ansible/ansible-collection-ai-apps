@@ -1,12 +1,14 @@
 ---
-- name: Require the WireGuard login
+- name: Require the WireGuard and HTTP proxy logins
   ansible.builtin.assert:
     that:
       - vpn_exit_docker_private_key | length > 0
       - vpn_exit_docker_address | length > 0
       - vpn_exit_docker_peer_public_key | length > 0
       - vpn_exit_docker_peer_endpoint is match('^\\d+(\\.\\d+){3}:\\d+$')
-    fail_msg: The tunnel needs a private key, an address, the peer's public key and an endpoint as IPv4:port.
+      - vpn_exit_docker_proxy_user is string and vpn_exit_docker_proxy_user is match('^[A-Za-z0-9._-]+\Z')
+      - vpn_exit_docker_proxy_password is string and vpn_exit_docker_proxy_password is match('^[A-Za-z0-9._-]+\Z')
+    fail_msg: The tunnel needs a WireGuard login and a single-line HTTP proxy user and password.
     quiet: true
   no_log: true
 
@@ -17,6 +19,18 @@
     owner: root
     group: root
     mode: "0755"
+
+- name: Install the HTTP proxy login for Compose
+  ansible.builtin.copy:
+    dest: "{{ vpn_exit_docker_data_dir }}/.env"
+    owner: root
+    group: root
+    mode: "0600"
+    content: |
+      HTTPPROXY_USER={{ vpn_exit_docker_proxy_user }}
+      HTTPPROXY_PASSWORD={{ vpn_exit_docker_proxy_password }}
+  no_log: true
+  diff: false
 
 - name: Deploy the tunnel's Compose file
   ansible.builtin.template:
@@ -35,3 +49,4 @@
   environment:
     VPN_EXIT_PRIVATE_KEY: "{{ vpn_exit_docker_private_key }}"
   no_log: true
+  diff: false

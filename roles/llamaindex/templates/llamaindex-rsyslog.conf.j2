@@ -1,0 +1,19 @@
+{{ ansible_managed | comment }}
+# Forward only the LlamaIndex index service through the configured destination.
+
+ruleset(name="llamaindex") {
+  action(type="omfwd"
+         target="{{ llamaindex_syslog_host }}"
+         port="{{ llamaindex_syslog_port }}"
+         protocol="tcp"
+         queue.type="LinkedList"
+         queue.filename="llamaindex_fwd"
+         queue.maxDiskSpace="{{ llamaindex_syslog_queue_max_disk_space }}"
+         queue.saveOnShutdown="on"
+         action.resumeRetryCount="-1")
+  stop
+}
+
+if ($!_SYSTEMD_UNIT == 'llamaindex-index.service') then {
+  call llamaindex
+}

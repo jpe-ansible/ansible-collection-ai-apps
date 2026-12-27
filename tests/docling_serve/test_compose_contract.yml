@@ -1,0 +1,28 @@
+---
+- name: Verify docling-serve renders its caller-supplied port and options
+  hosts: localhost
+  gather_facts: false
+  vars:
+    ansible_managed: Ansible managed
+    _role_dir: "{{ playbook_dir }}/../../roles/docling_serve"
+    docling_serve_port: 18080
+  tasks:
+    - name: Load role defaults
+      ansible.builtin.include_vars:
+        file: "{{ _role_dir }}/defaults/main.yml"
+
+    - name: Render Compose configuration
+      ansible.builtin.set_fact:
+        _compose: >-
+          {{ lookup('ansible.builtin.template', _role_dir ~ '/templates/docker-compose.yml.j2') | from_yaml }}
+
+    - name: Assert rendered service contract
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - _compose.services['docling-serve'].image == docling_serve_image
+          - _compose.services['docling-serve'].ports == ['18080:18080']
+          - _compose.services['docling-serve'].environment.UVICORN_PORT == '18080'
+          - _compose.services['docling-serve'].environment.DOCLING_SERVE_ENABLE_REMOTE_SERVICES == 'true'
+          - _compose.services['docling-serve'].environment.DOCLING_SERVE_ALLOW_CUSTOM_VLM_CONFIG == 'true'
+          - _compose.services['docling-serve'].environment.DOCLING_SERVE_ENABLE_UI == 'false'

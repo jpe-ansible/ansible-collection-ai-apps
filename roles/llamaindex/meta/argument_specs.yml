@@ -1,0 +1,191 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy a configurable LlamaIndex service
+    description: >-
+      Installs a Python virtual environment, configures document and optional
+      agent-session indexing, and schedules the requested systemd timers.
+    options:
+      llamaindex_data_dir:
+        description: Directory holding configuration, scripts, and the virtual environment.
+        type: path
+        default: /opt/llamaindex
+      llamaindex_syslog_route_enabled:
+        description: Install rsyslog forwarding for the index service.
+        type: bool
+        default: false
+      llamaindex_syslog_rsyslog_config_path:
+        description: Path for the generated rsyslog ruleset.
+        type: path
+        default: /etc/rsyslog.d/05-llamaindex.conf
+      llamaindex_syslog_host:
+        description: Host name or address that receives forwarded logs when routing is enabled.
+        type: str
+      llamaindex_syslog_port:
+        description: Destination port for forwarded logs when routing is enabled.
+        type: int
+      llamaindex_syslog_queue_max_disk_space:
+        description: Maximum disk space used by the rsyslog forwarding queue.
+        type: str
+        default: 256m
+      llamaindex_embed_model:
+        description: Model alias sent to the OpenAI-compatible embedding endpoint.
+        type: str
+        default: embed
+      llamaindex_router_base_url:
+        description: Base URL of the OpenAI-compatible embedding endpoint.
+        type: str
+        required: true
+      llamaindex_router_api_key:
+        description: API key for the embedding endpoint.
+        type: str
+        required: true
+        no_log: true
+      llamaindex_qdrant_host:
+        description: Host name or address of the Qdrant service.
+        type: str
+        required: true
+      llamaindex_qdrant_port:
+        description: HTTP port of the Qdrant service.
+        type: int
+        required: true
+      llamaindex_qdrant_api_key:
+        description: API key for Qdrant.
+        type: str
+        required: true
+        no_log: true
+      llamaindex_qdrant_collection:
+        description: Collection used for document vectors.
+        type: str
+        required: true
+      llamaindex_index_enabled:
+        description: Install and start the document index refresh timer.
+        type: bool
+        default: true
+      llamaindex_index_on_calendar:
+        description: systemd OnCalendar expression for document index refreshes.
+        type: str
+        default: "*-*-* 06:47:00 UTC"
+      llamaindex_sources:
+        description: Document sources to fetch and index.
+        type: list
+        elements: dict
+        required: true
+        options:
+          name:
+            description: Name attached to documents from this source.
+            type: str
+            required: true
+          url:
+            description: URL to fetch for this source.
+            type: str
+          path:
+            description: Local file to read for this source.
+            type: path
+          required:
+            description: Fail an index run if the source is unavailable.
+            type: bool
+            default: false
+          cf_access_client_id_env:
+            description: Environment variable name containing an optional access client ID.
+            type: str
+          cf_access_client_secret_env:
+            description: Environment variable name containing an optional access client secret.
+            type: str
+      llamaindex_registry_enabled:
+        description: Render a caller-supplied service registry file for indexing.
+        type: bool
+        default: false
+      llamaindex_registry:
+        description: Registry data with optional vector_db_ports and service_ports mappings.
+        type: dict
+      llamaindex_index_environment_file:
+        description: Optional systemd environment file for source access variables.
+        type: path
+      llamaindex_freshness_sentinel:
+        description: File updated after a successful document index build.
+        type: path
+        default: "{{ llamaindex_data_dir }}/.last_successful_index"
+      llamaindex_freshness_max_age_hours:
+        description: Maximum permitted age of an existing freshness sentinel.
+        type: int
+        default: 48
+      llamaindex_agent_sessions_enabled:
+        description: Install the optional incremental agent-session indexer.
+        type: bool
+        default: false
+      llamaindex_agent_sessions_collection:
+        description: Qdrant collection used for agent-session vectors.
+        type: str
+        default: agent_sessions
+      llamaindex_agent_sessions_on_calendar:
+        description: systemd OnCalendar expression for agent-session indexing.
+        type: str
+        default: "*-*-* 06:35:00 UTC"
+      llamaindex_agent_sessions_config_path:
+        description: Path for the rendered agent-session indexer configuration.
+        type: path
+        default: "{{ llamaindex_data_dir }}/agent_sessions.yaml"
+      llamaindex_agent_sessions_watermark_path:
+        description: Path for per-source incremental indexing watermarks.
+        type: path
+        default: "{{ llamaindex_data_dir }}/agent_sessions-watermarks.json"
+      llamaindex_splunk_url:
+        description: Search endpoint used when agent-session indexing is enabled.
+        type: str
+      llamaindex_splunk_search_token:
+        description: Search token used when agent-session indexing is enabled.
+        type: str
+        no_log: true
+      llamaindex_agent_sessions_harnesses:
+        description: Search indexes and event fields used for each session source.
+        type: list
+        elements: dict
+        default:
+          - name: claude
+            index: claude
+            role_field: message.role
+            content_field: message.content
+            session_field: session_id
+            cwd_field: cwd
+          - name: codex
+            index: codex
+            role_field: message.role
+            content_field: message.content
+            session_field: session_id
+            cwd_field: cwd
+          - name: gemini
+            index: gemini
+            role_field: message.role
+            content_field: message.content
+            session_field: session_id
+            cwd_field: cwd
+        options:
+          name:
+            description: Source name used in logs and payloads.
+            type: str
+            required: true
+          index:
+            description: Search index queried for this source.
+            type: str
+            required: true
+          role_field:
+            description: Event field containing the message role.
+            type: str
+            default: message.role
+          content_field:
+            description: Event field containing message content.
+            type: str
+            default: message.content
+          session_field:
+            description: Event field containing the session identifier.
+            type: str
+            default: session_id
+          cwd_field:
+            description: Event field containing the working directory.
+            type: str
+            default: cwd
+      llamaindex_verify_router:
+        description: Check that the embedding endpoint serves the configured model alias.
+        type: bool
+        default: true

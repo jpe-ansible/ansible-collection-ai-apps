@@ -1,0 +1,22 @@
+---
+galaxy_info:
+  author: Jacob Evans
+  description: >-
+    Deploy the Sim application and its supporting services with Docker Compose.
+  license: Apache-2.0
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+  galaxy_tags:
+    - ai
+    - sim
+    - docker
+
+dependencies:
+  - role: jacobpevans.platform.docker_engine
+    docker_engine_configure_daemon_json: true
+
+collections:
+  - community.docker
