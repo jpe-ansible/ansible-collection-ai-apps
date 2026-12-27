@@ -1,0 +1,32 @@
+---
+# docling-serve extracts document content as Markdown, including layout,
+# tables, and OCR. It runs as a single-container Docker Compose application.
+#
+# The container is stateless; it stores no persistent conversion results.
+
+# =============================================================================
+# Container image — pinned. Bump via Renovate or manual review.
+# quay.io is the upstream-published registry (mirrors ghcr.io).
+# =============================================================================
+docling_serve_image: "quay.io/docling-project/docling-serve:v1.38.1"
+
+docling_serve_container_name: docling-serve
+
+docling_serve_restart_policy: unless-stopped
+
+# =============================================================================
+# Filesystem layout — holds the rendered compose file and nothing else.
+# =============================================================================
+docling_serve_data_dir: /opt/docling-serve
+
+# =============================================================================
+# The caller supplies the published service port.
+# =============================================================================
+# API-backed vision-language processing requires remote services to be enabled.
+docling_serve_enable_remote_services: true
+
+# Allow callers to supply vision-language configuration with each request.
+docling_serve_allow_custom_vlm_config: true
+
+# The upstream browser interface remains disabled unless explicitly enabled.
+docling_serve_enable_ui: false
