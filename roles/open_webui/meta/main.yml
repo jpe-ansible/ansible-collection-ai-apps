@@ -1,0 +1,16 @@
+---
+galaxy_info:
+  author: Jacob Evans
+  description: >-
+    Open WebUI chat front end installed with uv and managed by systemd, with
+    caller-configured API, document extraction, telemetry and model sync.
+  license: Apache-2.0
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+  galaxy_tags:
+    - ai
+    - openwebui
+    - systemd

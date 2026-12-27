@@ -1,0 +1,5 @@
+{
+  "generated_by": "ansible role llamaindex",
+  "vector_db_ports": {{ llamaindex_registry.vector_db_ports | default({}) | to_nice_json(indent=2) }},
+  "service_ports": {{ llamaindex_registry.service_ports | default({}) | to_nice_json(indent=2) }}
+}

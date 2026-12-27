@@ -1,0 +1,136 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy the Sim application with Docker Compose
+    description: >-
+      Downloads the pinned upstream production Compose file, renders the local
+      environment and override files, and deploys the application services.
+      The caller provides the public and realtime endpoints, model endpoint,
+      and secret-store path.
+    options:
+      sim_docker_release:
+        description: Pinned upstream release tag.
+        type: str
+        default: v0.9.33
+      sim_docker_release_commit:
+        description: Exact upstream commit used for the production Compose file.
+        type: str
+        default: 61544827f92e9802517b5f2c4f55a6ab1ef4070c
+      sim_docker_compose_url:
+        description: URL for the pinned upstream production Compose file.
+        type: str
+        default: >-
+          https://raw.githubusercontent.com/simstudioai/sim/{{ sim_docker_release_commit }}/docker-compose.prod.yml
+      sim_docker_compose_sha256:
+        description: SHA-256 digest used to verify the production Compose file.
+        type: str
+        default: 0d679883a0e80ecd656abca9fc44e012b572e0f4ec945476216f9ec9a151a9ce
+      sim_docker_compose_file:
+        description: File name of the pinned upstream Compose file.
+        type: str
+        default: docker-compose.prod.yml
+      sim_docker_override_file:
+        description: File name of the local Compose override.
+        type: str
+        default: docker-compose.override.yml
+      sim_docker_version:
+        description: Application version passed to Compose.
+        type: str
+        default: "{{ sim_docker_release }}"
+      sim_docker_app_digest:
+        description: Digest of the application image.
+        type: str
+        default: "sha256:f95d5a06caeb40a135b11121b497a8e4743195790f0f32fdf15c65721e72d31f"
+      sim_docker_realtime_digest:
+        description: Digest of the realtime service image.
+        type: str
+        default: "sha256:0bb5b81fd4ca97d4735f373c4693edb78e2d40642d003d93cdd6191653af8a8b"
+      sim_docker_migrations_digest:
+        description: Digest of the migrations image.
+        type: str
+        default: "sha256:6fb4da4359d725968c3ff03793dc797c7a8c81b2d5a907db5e13d07a8519a334"
+      sim_docker_cron_digest:
+        description: Digest of the cron image.
+        type: str
+        default: "sha256:1949869ee92a98a097525b1ffc3786e832633d7b19f545395ba3f38bbc7ca387"
+      sim_docker_cron_version:
+        description: Pinned cron image version.
+        type: str
+        default: "{{ sim_docker_release }}@{{ sim_docker_cron_digest }}"
+      sim_docker_db_image:
+        description: PostgreSQL image pinned to a tag and digest.
+        type: str
+        default: >-
+          pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+      sim_docker_redis_image:
+        description: Redis image pinned to a tag and digest.
+        type: str
+        default: >-
+          redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+      sim_docker_data_dir:
+        description: Directory for persistent data and Compose files.
+        type: path
+        default: /opt/sim
+      sim_docker_postgres_data_dir:
+        description: PostgreSQL data directory, derived from the data directory.
+        type: path
+        default: "{{ sim_docker_data_dir }}/postgres"
+      sim_docker_uploads_data_dir:
+        description: Uploads directory, derived from the data directory.
+        type: path
+        default: "{{ sim_docker_data_dir }}/uploads"
+      sim_docker_postgres_internal_data:
+        description: Data path mounted inside the PostgreSQL container.
+        type: path
+        default: /var/lib/postgresql/data
+      sim_docker_uploads_internal_data:
+        description: Uploads path mounted inside the application container.
+        type: path
+        default: /app/uploads
+      sim_docker_app_uid:
+        description: User id used for the application uploads directory.
+        type: int
+        default: 1001
+      sim_docker_db_name:
+        description: PostgreSQL database name.
+        type: str
+        default: simstudio
+      sim_docker_db_user:
+        description: PostgreSQL user name.
+        type: str
+        default: postgres
+      sim_docker_web_port:
+        description: Host port published for the web service.
+        type: int
+        default: 3000
+      sim_docker_realtime_port:
+        description: Host port published for the realtime service.
+        type: int
+        default: 3002
+      sim_docker_public_url:
+        description: >-
+          Public URL used by browser-facing application links; the caller must
+          provide it.
+        type: str
+        required: true
+      sim_docker_socket_url:
+        description: >-
+          Realtime URL used by browser clients; the caller must provide it.
+        type: str
+        required: true
+      sim_docker_openbao_path:
+        description: >-
+          Secret store path for generated application secrets; the caller must
+          provide it.
+        type: str
+        required: true
+      sim_docker_llm_base_url:
+        description: >-
+          Base URL of the model endpoint; the caller must provide it.
+        type: str
+        required: true
+      sim_docker_llm_api_key:
+        description: Optional API key passed to the model endpoint.
+        type: str
+        default: ""
+        no_log: true

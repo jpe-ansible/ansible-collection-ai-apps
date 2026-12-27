@@ -1,0 +1,131 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy Langflow with PostgreSQL and Redis using Docker Compose
+    description: >-
+      Renders the Compose configuration and deploys the application services.
+      The caller provides service ports, the model endpoint, and the secret
+      store path for this deployment.
+    options:
+      langflow_docker_app_image:
+        description: Langflow image pinned to a tag and digest.
+        type: str
+        default: >-
+          langflowai/langflow:1.14.1@sha256:010c1c9036b3495baa9122a0b9840cf20f54f5acbd62ce368282507f47a7b1c3
+      langflow_docker_postgres_image:
+        description: PostgreSQL image pinned to a tag and digest.
+        type: str
+        default: >-
+          postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+      langflow_docker_redis_image:
+        description: Redis image pinned to a tag and digest.
+        type: str
+        default: >-
+          redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+      langflow_docker_container_name:
+        description: Docker container name.
+        type: str
+        default: langflow
+      langflow_docker_data_dir:
+        description: Directory for persistent data and the rendered Compose file.
+        type: path
+        default: /opt/langflow
+      langflow_docker_postgres_data_dir:
+        description: PostgreSQL data directory, derived from the data directory.
+        type: path
+        default: "{{ langflow_docker_data_dir }}/postgres"
+      langflow_docker_app_data_dir:
+        description: Langflow data directory, derived from the data directory.
+        type: path
+        default: "{{ langflow_docker_data_dir }}/data"
+      langflow_docker_postgres_internal_data:
+        description: Data path mounted inside the PostgreSQL container.
+        type: path
+        default: /var/lib/postgresql/data
+      langflow_docker_app_internal_data:
+        description: Data path mounted inside the Langflow container.
+        type: path
+        default: /app/langflow
+      langflow_docker_db_service:
+        description: Compose service name for PostgreSQL.
+        type: str
+        default: postgres
+      langflow_docker_app_service:
+        description: Compose service name for Langflow.
+        type: str
+        default: langflow
+      langflow_docker_redis_service:
+        description: Compose service name for Redis.
+        type: str
+        default: redis
+      langflow_docker_db_name:
+        description: PostgreSQL database name.
+        type: str
+        default: langflow
+      langflow_docker_db_user:
+        description: PostgreSQL user name.
+        type: str
+        default: langflow
+      langflow_docker_restart_policy:
+        description: Docker restart policy for the services.
+        type: str
+        default: unless-stopped
+      langflow_docker_database_url:
+        description: Database URL assembled from the role's PostgreSQL settings.
+        type: str
+        default: >-
+          {{ 'postgresql://' ~ langflow_docker_db_user ~ ':' ~
+          langflow_docker_db_password ~ '@' ~ langflow_docker_db_service ~ ':' ~
+          langflow_docker_postgres_port ~ '/' ~ langflow_docker_db_name }}
+      langflow_docker_superuser:
+        description: Optional Langflow initial administrator name.
+        type: str
+        default: ""
+      langflow_docker_superuser_password:
+        description: Optional Langflow initial administrator password.
+        type: str
+        default: ""
+        no_log: true
+      langflow_docker_db_password:
+        description: Optional PostgreSQL password; the role can seed one when empty.
+        type: str
+        default: ""
+        no_log: true
+      langflow_docker_llm_api_key:
+        description: Optional API key passed to the model endpoint.
+        type: str
+        default: ""
+        no_log: true
+      langflow_docker_secret_key:
+        description: Optional Langflow encryption key; the role can seed one when empty.
+        type: str
+        default: ""
+        no_log: true
+      langflow_docker_web_port:
+        description: >-
+          Host port for the Langflow web service; the caller must provide it.
+        type: int
+        required: true
+      langflow_docker_postgres_port:
+        description: >-
+          PostgreSQL container port used in the database URL; the caller must
+          provide it.
+        type: int
+        required: true
+      langflow_docker_redis_port:
+        description: >-
+          Redis container port used by the application; the caller must
+          provide it.
+        type: int
+        required: true
+      langflow_docker_llm_base_url:
+        description: >-
+          Base URL of the model endpoint; the caller must provide it.
+        type: str
+        required: true
+      langflow_docker_openbao_path:
+        description: >-
+          Secret store path for generated application secrets; the caller must
+          provide it.
+        type: str
+        required: true
