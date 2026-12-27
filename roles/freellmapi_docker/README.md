@@ -1,6 +1,7 @@
 # freellmapi_docker
 
-Deploys FreeLLMAPI behind a Gluetun WireGuard tunnel with Docker Compose. The role renders the provider allowlist, creates an encryption key on first run, seeds the client API key, and checks that the kill switch contains egress.
+Deploys FreeLLMAPI behind a Gluetun WireGuard tunnel with Docker Compose. The role renders the provider allowlist,
+creates an encryption key on first run, seeds the client API key, and checks that the kill switch contains egress.
 
 ```yaml
 - hosts: llm_gateway
@@ -13,7 +14,9 @@ Deploys FreeLLMAPI behind a Gluetun WireGuard tunnel with Docker Compose. The ro
       freellmapi_docker_api_key: "{{ freellmapi_api_key }}"
 ```
 
-`jacobpevans.platform.docker_engine` provides Docker and the Compose plugin. The role requires the four WireGuard inputs and the client API key. The optional `freellmapi_docker_groq_api_key` and `freellmapi_docker_ollama_api_key` default to empty strings; a provider with an empty key is omitted.
+`jacobpevans.platform.docker_engine` provides Docker and the Compose plugin. The role requires the four WireGuard inputs
+and the client API key. The optional `freellmapi_docker_groq_api_key` and `freellmapi_docker_ollama_api_key` default to
+empty strings; a provider with an empty key is omitted.
 
 ## Variables
 
