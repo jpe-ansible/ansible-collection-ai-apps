@@ -15,7 +15,7 @@ searxng_docker_port: 8080
 searxng_docker_memory_limit: 1g
 searxng_docker_pids_limit: 256
 searxng_docker_engines_keep_only:
-  - brave
+  - yahoo
   - bing
   - github
   - stackoverflow
