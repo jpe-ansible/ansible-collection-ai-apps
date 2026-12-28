@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.4](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.3...v0.8.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* download the Langflow and Sim images in their own step ([#70](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/70)) ([2a8bec4](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/2a8bec418ac5f515c83c4960856f3477b6fc87ec))
+
 ## [0.8.3](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.2...v0.8.3) (2026-12-28)
 
 
