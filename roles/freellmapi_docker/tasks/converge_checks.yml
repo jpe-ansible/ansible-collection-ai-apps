@@ -9,7 +9,7 @@
     - name: Build the node egress probe the checks reuse
       ansible.builtin.set_fact:
         # HTTPS GET of a plain-text IP echo service with a short timeout,
-        # run inside the shared Gluetun namespace: the freellmapi image
+        # run inside the shared VPN sidecar namespace: the freellmapi image
         # ships node but no curl or wget, and a fresh process per probe
         # never reuses a cached resolver answer.
         freellmapi_docker_egress_probe_script: >-
@@ -51,7 +51,7 @@
       changed_when: false
       no_log: true
 
-    - name: Read the tunnel exit IP from inside the Gluetun namespace
+    - name: Read the tunnel exit IP from inside the VPN sidecar namespace
       ansible.builtin.command:
         argv:
           - docker
@@ -84,11 +84,11 @@
 
     # --- The kill switch blocks egress without the tunnel ---
 
-    - name: Trip the Gluetun kill switch and restore the tunnel afterwards
+    - name: Trip the VPN sidecar kill switch and restore the tunnel afterwards
       when: freellmapi_docker_killswitch_check | bool
       block:
-        - name: Stop the VPN tunnel through the Gluetun control server
-          # Gluetun v3.41.3 always serves its control server on :8000 inside
+        - name: Stop the VPN tunnel through the sidecar control server
+          # The pinned sidecar release always serves its control server on :8000 inside
           # its own network namespace under the default public role (no auth
           # config, no published port), and the freellmapi container shares
           # that namespace — so node reaches the VPN status route on the
@@ -133,12 +133,12 @@
         - name: Report the kill switch check failure
           ansible.builtin.fail:
             msg: >-
-              The Gluetun kill switch check failed: the control server
+              The VPN sidecar kill switch check failed: the control server
               refused the tunnel stop, or an outbound request kept working
               without the tunnel. The tunnel restore below still runs before
               the converge stops.
       always:
-        - name: Start the VPN tunnel again through the Gluetun control server
+        - name: Start the VPN tunnel again through the sidecar control server
           ansible.builtin.command:
             argv:
               - docker

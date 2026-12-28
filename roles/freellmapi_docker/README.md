@@ -1,6 +1,6 @@
 # freellmapi_docker
 
-Deploys FreeLLMAPI behind a Gluetun WireGuard tunnel with Docker Compose. The role renders the provider allowlist,
+Deploys FreeLLMAPI behind a WireGuard VPN sidecar with Docker Compose. The role renders the provider allowlist,
 creates an encryption key on first run, seeds the client API key, and checks that the kill switch contains egress.
 
 ```yaml
@@ -22,8 +22,8 @@ empty strings; a provider with an empty key is omitted.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `freellmapi_docker_gluetun_image` | pinned in `defaults/main.yml` | Tunnel service image and digest |
-| `freellmapi_docker_gluetun_container_name` | `gluetun` | Tunnel service container name |
+| `freellmapi_docker_gluetun_image` | pinned in `defaults/main.yml` | VPN sidecar image and digest |
+| `freellmapi_docker_gluetun_container_name` | `gluetun` | VPN sidecar container name |
 | `freellmapi_docker_image` | pinned in `defaults/main.yml` | FreeLLMAPI image and digest |
 | `freellmapi_docker_container_name` | `freellmapi` | API container name |
 | `freellmapi_docker_data_dir` | `/opt/freellmapi` | Compose project directory |

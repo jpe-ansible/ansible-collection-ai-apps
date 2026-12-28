@@ -3,11 +3,12 @@ argument_specs:
   main:
     short_description: Run a WireGuard tunnel in a container as the way out for page fetchers
     description: >-
-      Runs Gluetun through Docker Compose. A container on the same guest joins the tunnel's network; a page fetcher
-      on another guest uses its HTTP proxy. While the tunnel is down, neither reaches the internet.
+      Runs the VPN sidecar through Docker Compose. A container on the same guest
+      joins the tunnel's network; a page fetcher on another guest uses its HTTP
+      proxy. While the tunnel is down, neither reaches the internet.
     options:
       vpn_exit_docker_image:
-        description: Gluetun image, pinned to a tag and a digest.
+        description: VPN sidecar image, pinned to a tag and a digest.
         type: str
       vpn_exit_docker_container_name:
         description: Name of the container; other containers join its network by this name.

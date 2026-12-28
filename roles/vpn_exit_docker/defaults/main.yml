@@ -10,7 +10,8 @@ vpn_exit_docker_proxy_port: 8888
 # Proxy for image pulls; empty pulls directly.
 vpn_exit_docker_image_proxy_url: ""
 
-# The WireGuard login. The endpoint is a literal IPv4 address and port, because Gluetun takes no host name.
+# The VPN sidecar takes no host name for its WireGuard endpoint, so keep the
+# endpoint as a literal IPv4 address and port.
 vpn_exit_docker_private_key: ""
 vpn_exit_docker_address: ""
 vpn_exit_docker_peer_public_key: ""

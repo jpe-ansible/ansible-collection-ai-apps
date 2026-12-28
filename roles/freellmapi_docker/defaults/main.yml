@@ -2,7 +2,7 @@
 # =============================================================================
 # Container pins
 # =============================================================================
-# Gluetun: released tag plus manifest-index digest. The WireGuard inputs below
+# VPN sidecar: released tag plus manifest-index digest. The WireGuard inputs below
 # match its custom-provider environment. freellmapi: release tag whose upstream
 # commit the declarative-config and settings-table behavior was verified
 # against (v0.16.70 == upstream commit 2599abcc77b7). Never :latest — converge
@@ -29,7 +29,7 @@ freellmapi_docker_data_volume_name: "{{ freellmapi_docker_data_dir | basename }}
 freellmapi_docker_database_path: /app/server/data/freeapi.db
 freellmapi_docker_seed_marker_path: "{{ freellmapi_docker_data_dir }}/settings-seeded"
 freellmapi_docker_catalog_sync_disabled: false
-# freellmapi's fixed upstream port; published through Gluetun's
+# freellmapi's fixed upstream port; published through the VPN sidecar's
 # namespace (the gateway service has no network stack of its own).
 freellmapi_docker_port: 3001
 
@@ -74,10 +74,10 @@ freellmapi_docker_encryption_key_path: "{{ freellmapi_docker_data_dir }}/encrypt
 # =============================================================================
 # Converge checks
 # =============================================================================
-# Trip-and-restore test of Gluetun's kill switch: the check stops the tunnel
+# Trip-and-restore test of the VPN sidecar's kill switch: the check stops the tunnel
 # over the control server, requires the container's outbound HTTPS to fail,
 # then restores the tunnel in an always block and waits for it to serve
-# again. The control server (v3.41.3) always answers on :8000 inside its own
+# again. The pinned sidecar release's control server always answers on :8000 inside its own
 # network namespace under the default public role — no published port and no
 # auth config — and the freellmapi container reaches it through the shared
 # namespace, so disabling this only skips the trip itself.
