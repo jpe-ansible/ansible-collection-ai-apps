@@ -61,7 +61,7 @@ def test_provider_ids_map_through_the_declared_replacements_in_order():
 def test_workspace_ids_are_the_ids_the_workspace_lists():
     expression = _fact(_yaml(PROVIDER), "Read the workspace provider ids", "dify_docker_dsl_workspace_ids")
     assert _render(expression, dify_docker_dsl_tool_providers={"json": [{"id": KNOWN_ID, "name": "a"},
-                                                                       {"id": "x-1", "name": "b"}]}) == [
+                                                                        {"id": "x-1", "name": "b"}]}) == [
         KNOWN_ID, "x-1"]
 
 
