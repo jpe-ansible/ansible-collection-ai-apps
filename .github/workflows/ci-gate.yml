@@ -14,14 +14,14 @@ permissions:
   pull-requests: read
 
 jobs:
-  ci:
+  collection-ci:
     permissions:
       contents: read
       pull-requests: read
-    uses: JacobPEvans/.github/.github/workflows/_ansible-ci.yml@v1
+    uses: jpe-ansible/.github/.github/workflows/_collection-ci.yml@v0
     with:
-      renovate_annotations: true
-      molecule: false
+      ansible_core_versions: '["stable-2.21", "stable-2.22"]'
+      repository_test_command: "true"
 
   role-tests:
     name: Role Tests
@@ -53,7 +53,7 @@ jobs:
           done
 
   gate:
-    needs: [ci, role-tests]
+    needs: [collection-ci, role-tests]
     # Always runs, even on cancellation, so a failed or cancelled job fails `gate / Merge Gate`.
     if: ${{ always() }}
     permissions:
