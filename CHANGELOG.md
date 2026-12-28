@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.0...v0.8.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* report a recreated container as changed ([#60](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/60)) ([64d29f7](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/64d29f70fe86e9e69bc2619654cf61a3660f9f09))
+
 ## [0.8.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.7.6...v0.8.0) (2026-12-28)
 
 
