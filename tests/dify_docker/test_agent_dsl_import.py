@@ -51,8 +51,8 @@ def test_changed_workflow_is_published_after_successful_import_and_failure_is_fa
     importer = _expanded_yaml(IMPORT_ONE)
     environment = Environment()
     tasks_by_name = {task.get("name"): (index, task) for index, task in enumerate(importer)}
-    _, import_task = tasks_by_name["Import the catalog DSL when reconciliation requires it"]
-    _, confirm_task = tasks_by_name["Confirm the agent DSL import (DSL version mismatch)"]
+    dummy, import_task = tasks_by_name["Import the catalog DSL when reconciliation requires it"]
+    dummy, confirm_task = tasks_by_name["Confirm the agent DSL import (DSL version mismatch)"]
     app_id_index, app_id_task = tasks_by_name["Resolve the Dify app id returned by the catalog import"]
     publish_index, publish_task = tasks_by_name["Publish the changed catalog workflow for API callers"]
     metadata_index, metadata_task = tasks_by_name[

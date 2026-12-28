@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build or refresh a Qdrant index from the configured sources.
 
 Reads config.yaml rendered by the Ansible role, fetches each configured source,

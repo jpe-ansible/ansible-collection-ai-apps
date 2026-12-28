@@ -9,7 +9,6 @@ import yaml
 from jinja2 import Environment
 
 from _agent_dsl_shared import IMPORT_LOOP, IMPORT_ONE
-from _defaults import load_defaults
 
 
 ROOT = Path(__file__).resolve().parents[2]

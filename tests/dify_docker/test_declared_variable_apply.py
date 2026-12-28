@@ -33,7 +33,7 @@ def test_declared_variables_are_written_to_the_draft_with_secret_types_and_named
     expression = _fact(apply_tasks, "Add each declared variable to the draft environment variable patch",
                        "dify_docker_dsl_env_patch")
     draft = {"json": {"environment_variables": [{"id": "env-1", "name": "EXAMPLE_TOKEN"},
-                                                 {"id": "env-2", "name": "OTHER"}]}}
+                                                {"id": "env-2", "name": "OTHER"}]}}
     patch = _render(expression, dify_docker_dsl_env_patch=[], dify_docker_dsl_draft=draft,
                     dify_docker_dsl_name="example-app",
                     item={"name": "EXAMPLE_TOKEN", "secret": True, "value": "x"})
@@ -191,7 +191,7 @@ def _replay_runs(runs, server):
     for run in runs:
         minted = []
         for app, mints in run:
-            for _ in range(mints):
+            for dummy in range(mints):
                 serial += 1
                 accessor = f"new-{serial}"
                 server[accessor] = (app, f"2026-11-10T00:00:{serial:02d}Z")

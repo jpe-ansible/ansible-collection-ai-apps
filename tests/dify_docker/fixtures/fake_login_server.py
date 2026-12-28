@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Stub for POST /console/api/login: 401 until LOGIN_OK_MARKER exists, then 200.
 
 Used by test_admin_password_reset.yml in place of a real Dify console, since

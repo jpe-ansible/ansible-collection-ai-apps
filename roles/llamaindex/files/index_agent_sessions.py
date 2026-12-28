@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Incrementally embed agent session logs from Splunk into Qdrant."""
 from __future__ import annotations
 

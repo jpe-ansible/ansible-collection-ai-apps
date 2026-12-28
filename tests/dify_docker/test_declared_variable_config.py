@@ -96,7 +96,7 @@ def test_leaf_config_is_off_by_default_and_gated_on_the_flag():
 
 
 def test_leaf_fields_parse_to_the_same_entries_as_the_same_data_in_inventory():
-    _, variables, providers = _leaf_parse_expressions()
+    dummy, variables, providers = _leaf_parse_expressions()
     inventory_entries = [
         {"name": "EXAMPLE_TOKEN", "secret": True, "kv": {"path": "example/app", "field": "token"}},
         {"name": "EXAMPLE_ROLE_ID", "approle_role_id": {"approle": "agent-example"}},

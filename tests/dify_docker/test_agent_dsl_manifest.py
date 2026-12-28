@@ -110,8 +110,8 @@ def test_catalog_and_public_dsl_failures_stop_before_any_import():
     public_fetch_index, public_fetch = by_name[
         "Fetch and verify all catalog agent DSLs before importing any"
     ]
-    apps_index, _ = by_name["List first page of existing Dify apps (agent DSL catalog hash check)"]
-    public_import_index, _ = by_name["Reconcile each catalog agent DSL"]
+    apps_index, dummy = by_name["List first page of existing Dify apps (agent DSL catalog hash check)"]
+    public_import_index, dummy = by_name["Reconcile each catalog agent DSL"]
 
     assert "ignore_errors" not in manifest_fetch
     assert "failed_when" not in manifest_fetch
