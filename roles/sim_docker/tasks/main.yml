@@ -16,7 +16,13 @@
     mode: "0755"
   loop:
     - "{{ sim_docker_data_dir }}"
-    - "{{ sim_docker_postgres_data_dir }}"
+
+# PostgreSQL gives the folder its own user, so a later run leaves the owner alone.
+- name: Create the Sim database directory
+  ansible.builtin.file:
+    path: "{{ sim_docker_postgres_data_dir }}"
+    state: directory
+    mode: "0700"
 
 - name: Create the Sim uploads directory owned by the app user
   ansible.builtin.file:
