@@ -28,7 +28,7 @@
   register: docling_serve_compose_result
   changed_when: >-
     (docling_serve_compose_result.actions | default([]))
-    | selectattr('status', 'in', ['Creating', 'Recreating', 'Pulling', 'Building'])
+    | selectattr('status', 'in', ['Creating', 'Recreate', 'Pulling', 'Building'])
     | list | length > 0
 
 # Apply any pending config-change restart before health-checking, so the check

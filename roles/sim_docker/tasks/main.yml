@@ -157,7 +157,7 @@
   register: sim_docker_compose_result
   changed_when: >-
     (sim_docker_compose_result.actions | default([]))
-    | selectattr('status', 'in', ['Creating', 'Recreating', 'Pulling', 'Building'])
+    | selectattr('status', 'in', ['Creating', 'Recreate', 'Pulling', 'Building'])
     | list | length > 0
   no_log: true
 
