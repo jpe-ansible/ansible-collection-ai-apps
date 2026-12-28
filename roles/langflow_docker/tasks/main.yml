@@ -76,8 +76,9 @@
           - name: LANGFLOW_DB_PASSWORD
             value: "{{ langflow_docker_db_password }}"
             generate: "{{ not langflow_docker_postgres_initialized.stat.exists }}"
+          # LangFlow accepts only a key that decodes to 32 bytes: 43 characters.
           - name: LANGFLOW_SECRET_KEY
-            length: 50
+            length: 43
             charset: alnum
             value: "{{ langflow_docker_secret_key_caller }}"
             generate: "{{ not langflow_docker_postgres_initialized.stat.exists }}"
@@ -143,6 +144,12 @@
 # =============================================================================
 # Deploy via Docker Compose
 # =============================================================================
+
+# The download has its own step, so its time does not count against the start of the stack.
+- name: Pull the LangFlow images that are not on the guest
+  community.docker.docker_compose_v2_pull:
+    project_src: "{{ langflow_docker_data_dir }}"
+    policy: missing
 
 - name: Deploy LangFlow via docker compose
   community.docker.docker_compose_v2:
