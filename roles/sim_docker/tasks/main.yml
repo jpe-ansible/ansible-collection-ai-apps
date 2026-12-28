@@ -154,6 +154,15 @@
 # discover the override on its own.
 # =============================================================================
 
+# The download has its own step, so its time does not count against the start of the stack.
+- name: Pull the Sim images that are not on the guest
+  community.docker.docker_compose_v2_pull:
+    project_src: "{{ sim_docker_data_dir }}"
+    files:
+      - "{{ sim_docker_compose_file }}"
+      - "{{ sim_docker_override_file }}"
+    policy: missing
+
 - name: Deploy Sim via docker compose
   community.docker.docker_compose_v2:
     project_src: "{{ sim_docker_data_dir }}"
