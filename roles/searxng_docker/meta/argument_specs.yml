@@ -62,7 +62,7 @@ argument_specs:
         elements: str
         default:
           - duckduckgo
-          - brave
+          - yahoo
           - wikipedia
           - github
           - stackoverflow

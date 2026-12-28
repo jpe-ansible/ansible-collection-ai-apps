@@ -1,6 +1,6 @@
 # vpn_exit_docker
 
-Runs [Gluetun](https://github.com/qdm12/gluetun) with a WireGuard login. It is the way out for everything that fetches
+Runs a VPN sidecar with a WireGuard login. It is the way out for everything that fetches
 pages from the internet. While the tunnel is down, nothing that uses it reaches the internet.
 
 | A page fetcher on | Uses the tunnel by |

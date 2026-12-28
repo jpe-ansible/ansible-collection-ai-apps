@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.1...v0.8.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **searxng_docker:** ask Yahoo instead of Brave ([#64](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/64)) ([9d4c939](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/9d4c93956572ffc57fb6fb05e9e94ac0e6f8e83f))
+
 ## [0.8.1](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.0...v0.8.1) (2026-12-28)
 
 
