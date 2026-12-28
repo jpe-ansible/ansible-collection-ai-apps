@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.3](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.2...v0.8.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* leave the database folders of Langflow and Sim alone ([#67](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/67)) ([17c52f0](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/17c52f0a18dd7feaa56888f2c5247a8757940b94))
+
 ## [0.8.2](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.1...v0.8.2) (2026-12-28)
 
 
