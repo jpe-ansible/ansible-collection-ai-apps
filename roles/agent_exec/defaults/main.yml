@@ -1,0 +1,35 @@
+---
+# Python runtime and OpenTelemetry tracing for a user-managed agent entry point.
+
+agent_exec_user: agent-exec
+agent_exec_home: /var/lib/agent-exec   # runtime user home + systemd WorkingDirectory
+agent_exec_venv: /opt/agent-exec-venv  # Python venv (root-owned; world-readable)
+agent_exec_service: agent-exec
+
+# Installed into the venv (state: present — pinned by the ecosystem, never here).
+# crewai/crewai-tools pull deep dep trees; the opentelemetry-instrumentation-*
+# pair is the OpenLLMetry (Traceloop) auto-tracing for CrewAI + LangChain.
+#
+# opentelemetry-instrumentation-langchain is pinned: its exported class name
+# ("LangchainInstrumentor", lowercase "c") has drifted casing across releases
+# and otel_bootstrap.py.j2 aliases around it — an unpinned resolve could
+# reintroduce an ImportError crash-loop if a future release renames it again.
+agent_exec_pip_packages:
+  - crewai
+  - crewai-tools
+  - langchain
+  - opentelemetry-api
+  - opentelemetry-sdk
+  - opentelemetry-exporter-otlp
+  - opentelemetry-instrumentation-crewai
+  # renovate: datasource=pypi depName=opentelemetry-instrumentation-langchain
+  - opentelemetry-instrumentation-langchain==0.64.1
+
+# The loop exercises both model tiers and continues after an individual run
+# fails. Endpoint URLs are required inputs supplied by the caller.
+agent_exec_interval_seconds: 900
+agent_exec_model_large: "openai/default"
+# Derived from the router's light model registry.
+agent_exec_model_light: >-
+  openai/{{ (llm_router_light_models | rejectattr('embedding', 'defined')
+             | first).client_model_id }}
