@@ -17,13 +17,6 @@
   loop:
     - "{{ sim_docker_data_dir }}"
 
-# PostgreSQL gives the folder its own user, so a later run leaves the owner alone.
-- name: Create the Sim database directory
-  ansible.builtin.file:
-    path: "{{ sim_docker_postgres_data_dir }}"
-    state: directory
-    mode: "0700"
-
 - name: Create the Sim uploads directory owned by the app user
   ansible.builtin.file:
     path: "{{ sim_docker_uploads_data_dir }}"
@@ -44,6 +37,14 @@
     path: "{{ sim_docker_postgres_data_dir }}/PG_VERSION"
   register: sim_docker_postgres_initialized
   changed_when: false
+
+# PostgreSQL gives an initialized folder its own user and mode, so a later run does not touch it.
+- name: Create the Sim database directory
+  ansible.builtin.file:
+    path: "{{ sim_docker_postgres_data_dir }}"
+    state: directory
+    mode: "0700"
+  when: not sim_docker_postgres_initialized.stat.exists
 
 - name: Seed the Sim secrets through the shared seed_generated task
   delegate_to: localhost

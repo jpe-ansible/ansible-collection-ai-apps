@@ -12,13 +12,6 @@
     - "{{ langflow_docker_data_dir }}"
     - "{{ langflow_docker_app_data_dir }}"
 
-# PostgreSQL gives the folder its own user, so a later run leaves the owner alone.
-- name: Create the LangFlow database directory
-  ansible.builtin.file:
-    path: "{{ langflow_docker_postgres_data_dir }}"
-    state: directory
-    mode: "0700"
-
 # Existing secret-store values stay authoritative; new values are seeded only
 # while PostgreSQL is uninitialized.
 
@@ -48,6 +41,14 @@
     path: "{{ langflow_docker_postgres_data_dir }}/PG_VERSION"
   register: langflow_docker_postgres_initialized
   changed_when: false
+
+# PostgreSQL gives an initialized folder its own user and mode, so a later run does not touch it.
+- name: Create the LangFlow database directory
+  ansible.builtin.file:
+    path: "{{ langflow_docker_postgres_data_dir }}"
+    state: directory
+    mode: "0700"
+  when: not langflow_docker_postgres_initialized.stat.exists
 
 - name: Seed the LangFlow secrets through the shared seed_generated task
   delegate_to: localhost
