@@ -87,7 +87,7 @@
   register: next_ai_drawio_docker_compose_result
   changed_when: >-
     (next_ai_drawio_docker_compose_result.actions | default([]))
-    | selectattr('status', 'in', ['Creating', 'Recreating', 'Pulling', 'Building'])
+    | selectattr('status', 'in', ['Creating', 'Recreate', 'Pulling', 'Building'])
     | list | length > 0
   no_log: true
 
