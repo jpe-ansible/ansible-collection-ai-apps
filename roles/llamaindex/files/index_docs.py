@@ -87,7 +87,8 @@ def gather_documents(cfg: dict) -> list:
 
 def build_index(cfg: dict, docs: list) -> None:
     import qdrant_client
-    from llama_index.core import Settings, StorageContext, VectorStoreIndex
+    from llama_index.core.ingestion import IngestionPipeline
+    from llama_index.core.node_parser import SentenceSplitter
     from llama_index.embeddings.openai import OpenAIEmbedding
     from llama_index.vector_stores.qdrant import QdrantVectorStore
 
@@ -97,7 +98,7 @@ def build_index(cfg: dict, docs: list) -> None:
 
     # model_name is an alias understood by the configured OpenAI-compatible
     # endpoint.
-    Settings.embed_model = OpenAIEmbedding(
+    embed_model = OpenAIEmbedding(
         model_name=emb["model"],
         api_base=emb["base_url"],
         api_key=emb["api_key"],
@@ -105,9 +106,12 @@ def build_index(cfg: dict, docs: list) -> None:
         embed_batch_size=8,
         max_retries=12,
     )
-    # Small chunks keep retrieval focused on concise technical passages.
-    Settings.chunk_size = 256
-    Settings.chunk_overlap = 32
+
+    nodes = IngestionPipeline(
+        transformations=[SentenceSplitter(chunk_size=256, chunk_overlap=32), embed_model]
+    ).run(documents=docs)
+    if not nodes:
+        raise RuntimeError("embedding produced no nodes")
 
     client = qdrant_client.QdrantClient(
         host=qdrant["host"],
@@ -120,13 +124,11 @@ def build_index(cfg: dict, docs: list) -> None:
         # the ~50-min embed phase throws the whole run away.
         timeout=120,
     )
-    # Full rebuild: drop the collection first so re-runs replace rather than
-    # duplicate points.
+    # Replace the collection only after all documents have embedded successfully.
     if client.collection_exists(collection):
         client.delete_collection(collection)
     vector_store = QdrantVectorStore(client=client, collection_name=collection)
-    storage = StorageContext.from_defaults(vector_store=vector_store)
-    VectorStoreIndex.from_documents(docs, storage_context=storage)
+    vector_store.add(nodes)
     print(
         f"indexed {len(docs)} documents into qdrant collection '{collection}'",
         file=sys.stderr,

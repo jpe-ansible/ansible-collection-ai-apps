@@ -9,6 +9,7 @@ import email.message
 import importlib.util
 import io
 import json
+import os
 import socket
 import sys
 import tempfile
@@ -217,6 +218,8 @@ class EmbedderBudgetTests(unittest.TestCase):
             "qdrant_client": fake.qdrant_client,
             "llama_index": fake,
             "llama_index.core": fake.core,
+            "llama_index.core.ingestion": fake.core.ingestion,
+            "llama_index.core.node_parser": fake.core.node_parser,
             "llama_index.embeddings": fake.embeddings,
             "llama_index.embeddings.openai": fake.embeddings.openai,
             "llama_index.vector_stores": fake.vector_stores,
@@ -239,6 +242,82 @@ class EmbedderBudgetTests(unittest.TestCase):
         kwargs = self.embedder_kwargs()
         self.assertEqual(kwargs["embed_batch_size"], 8)
         self.assertGreaterEqual(guaranteed_backoff_seconds(kwargs["max_retries"]), 600)
+
+
+class IndexRebuildTests(unittest.TestCase):
+    def setUp(self):
+        self.collections = {"documents": ["old"]}
+        self.client = mock.MagicMock()
+        self.client.collection_exists.side_effect = lambda name: name in self.collections
+        self.client.delete_collection.side_effect = lambda name: self.collections.pop(name, None)
+        self.vector_store = mock.MagicMock()
+        self.vector_store.add.side_effect = lambda nodes: self.collections.__setitem__("documents", list(nodes))
+
+    def modules(self, nodes=None, embed_error=None):
+        fake = mock.MagicMock()
+        fake.qdrant_client.QdrantClient.return_value = self.client
+        fake.vector_stores.qdrant.QdrantVectorStore.return_value = self.vector_store
+        pipeline = fake.core.ingestion.IngestionPipeline.return_value
+        pipeline.run.return_value = nodes
+        if embed_error:
+            pipeline.run.side_effect = embed_error
+            fake.core.VectorStoreIndex.from_documents.side_effect = embed_error
+        return {
+            "qdrant_client": fake.qdrant_client,
+            "llama_index": fake,
+            "llama_index.core": fake.core,
+            "llama_index.core.ingestion": fake.core.ingestion,
+            "llama_index.core.node_parser": fake.core.node_parser,
+            "llama_index.embeddings": fake.embeddings,
+            "llama_index.embeddings.openai": fake.embeddings.openai,
+            "llama_index.vector_stores": fake.vector_stores,
+            "llama_index.vector_stores.qdrant": fake.vector_stores.qdrant,
+        }
+
+    def run_index(self, sentinel, modules):
+        cfg = {
+            "embeddings": {"model": "example", "base_url": "https://llm.example/v1", "api_key": "k"},
+            "qdrant": {"host": "qdrant.example", "port": 6333},
+            "index": {"collection": "documents"},
+            "freshness_sentinel": str(sentinel),
+        }
+        with (
+            mock.patch.dict(sys.modules, modules),
+            mock.patch.object(docs, "load_config", return_value=cfg),
+            mock.patch.object(docs, "gather_documents", return_value=[mock.sentinel.doc]),
+            mock.patch.object(sys, "argv", ["index_docs"]),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            return docs.main()
+
+    def test_embedding_failure_preserves_collection_and_sentinel(self):
+        with tempfile.TemporaryDirectory() as directory:
+            sentinel = Path(directory) / "last-successful-index"
+            sentinel.write_text("previous success", encoding="utf-8")
+            os.utime(sentinel, (1, 1))
+            mtime = sentinel.stat().st_mtime_ns
+            modules = self.modules(embed_error=RuntimeError("embedding failed"))
+            with self.assertRaisesRegex(RuntimeError, "embedding failed"):
+                self.run_index(sentinel, modules)
+            self.assertEqual(self.collections["documents"], ["old"])
+            self.assertEqual(sentinel.stat().st_mtime_ns, mtime)
+
+    def test_empty_embedding_preserves_collection_and_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            sentinel = Path(directory) / "last-successful-index"
+            modules = self.modules(nodes=[])
+            with self.assertRaisesRegex(RuntimeError, "no nodes"):
+                self.run_index(sentinel, modules)
+            self.assertEqual(self.collections["documents"], ["old"])
+            self.assertFalse(sentinel.exists())
+
+    def test_success_replaces_collection_points_and_touches_sentinel(self):
+        with tempfile.TemporaryDirectory() as directory:
+            sentinel = Path(directory) / "last-successful-index"
+            new_nodes = [mock.sentinel.new_node]
+            self.assertEqual(self.run_index(sentinel, self.modules(nodes=new_nodes)), 0)
+            self.assertEqual(self.collections["documents"], new_nodes)
+            self.assertTrue(sentinel.exists())
 
 
 if __name__ == "__main__":
