@@ -238,12 +238,12 @@ def test_missing_agent_or_webhook_fails_with_its_name():
     # Duplicate app, missing app, missing webhook trigger, missing webhook id.
     assert len(named_asserts) == 4
     assert named_asserts[1][0] > resolve_id_index
-    for _, task in named_asserts[:-1]:
+    for dummy, task in named_asserts[:-1]:
         assert task.get("no_log") is not True, task["name"]
     # The webhook-id assert keeps its name-bearing message but is censored: an
     # uncensored failure would evaluate the id into the task output.
     assert named_asserts[-1][1].get("no_log") is True
-    for _, task in named_asserts:
+    for dummy, task in named_asserts:
         fail_msg = task["ansible.builtin.assert"]["fail_msg"]
         assert "{{ dify_docker_rotation_agent_app_name }}" in fail_msg
 

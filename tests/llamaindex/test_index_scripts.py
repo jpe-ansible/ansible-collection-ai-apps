@@ -167,14 +167,14 @@ class ExportRowsTests(ExportTestCase):
 
     def test_five_401_failures_then_success_returns_the_response(self):
         ok = response(row("1"))
-        opener = FakeUrlopen([http_error(401) for _ in range(5)] + [ok])
+        opener = FakeUrlopen([http_error(401) for dummy in range(5)] + [ok])
         with mock.patch.object(agent.urllib.request, "urlopen", opener):
             self.assertIs(agent.open_export(mock.sentinel.request), ok)
         self.assertEqual(opener.calls, 6)
         self.assertEqual(self.sleep.call_args_list, [mock.call(d) for d in (10, 30, 60, 120, 240)])
 
     def test_six_401_failures_raise(self):
-        opener = FakeUrlopen([http_error(401) for _ in range(6)])
+        opener = FakeUrlopen([http_error(401) for dummy in range(6)])
         with (
             mock.patch.object(agent.urllib.request, "urlopen", opener),
             self.assertRaises(urllib.error.HTTPError),
