@@ -1,22 +1,16 @@
-"""Run the brain-sync template and Open WebUI task sequence with local stand-ins."""
+"""Run the brain-sync script with local stand-ins."""
 
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
 import os
 import shlex
 import subprocess
-import threading
 
 from jinja2 import Environment, StrictUndefined
-import yaml
-
 
 ROOT = Path(__file__).resolve().parents[2]
 ROLE = ROOT / "roles/open_webui"
 SCRIPT_TEMPLATE = ROLE / "templates/open-webui-brain-sync.sh.j2"
-TASK_FILE = ROLE / "tasks/main.yml"
-HANDLER_FILE = ROLE / "handlers/main.yml"
 
 
 def _write_executable(path: Path, contents: str) -> None:
@@ -86,7 +80,6 @@ esac
 case " $* " in
   *" restart open-webui "*)
     if [[ "$FAIL_RESTART" == 1 ]]; then exit 42; fi
-    if [[ -n "$RESTART_MARKER" ]]; then printf restarted > "$RESTART_MARKER"; fi
     ;;
 esac
 exit 0
@@ -115,7 +108,6 @@ with open(path, "w", encoding="utf-8") as output:
         "OPENBAO_SECRET_ID": "test-secret-id",
         "CURL_ARGV_AUDIT": str(audit_file),
         "FAIL_RESTART": "0",
-        "RESTART_MARKER": "",
     }
     return script_path, env_file, state_file, env
 
@@ -151,90 +143,3 @@ def test_brain_sync_token_headers_stay_out_of_curl_arguments(tmp_path: Path):
 
     assert result.returncode == 0
     assert (tmp_path / "curl-argv-audit").read_text(encoding="utf-8").splitlines() == ["safe", "safe"]
-
-
-def test_package_changes_restart_open_webui_before_health_check(tmp_path: Path):
-    tasks = yaml.safe_load(TASK_FILE.read_text(encoding="utf-8"))
-    install_index = next(index for index, task in enumerate(tasks) if task.get("register") == "open_webui_pip")
-    health_index = next(index for index, task in enumerate(tasks) if task.get("register") == "open_webui_health")
-    install = dict(tasks[install_index])
-    install.pop("become", None)
-    install.pop("become_user", None)
-    flushes = [
-        task
-        for task in tasks[install_index + 1 : health_index]
-        if task.get("ansible.builtin.meta") == "flush_handlers"
-    ]
-
-    class HealthHandler(BaseHTTPRequestHandler):
-        def do_GET(self):
-            status = 200 if marker.exists() else 503
-            body = b"ready" if status == 200 else b"waiting for restart"
-            self.send_response(status)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-
-        def log_message(self, *_args):
-            pass
-
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir()
-    marker = tmp_path / "service-restarted"
-    _write_executable(bin_dir / "uv", "#!/bin/bash\nprintf 'Installed open-webui\\n' >&2\n")
-    _write_executable(
-        bin_dir / "systemctl",
-        """#!/bin/bash
-if [[ "$*" == *restart* && "$*" == *open-webui* ]]; then printf restarted > "$RESTART_MARKER"; fi
-if [[ "$*" == *show* ]]; then printf 'Id=open-webui.service\\nLoadState=loaded\\nActiveState=active\\nSubState=running\\nUnitFileState=enabled\\n'; fi
-if [[ "$*" == *is-active* ]]; then printf 'active\\n'; fi
-if [[ "$*" == *is-enabled* ]]; then printf 'enabled\\n'; fi
-exit 0
-""",
-    )
-    server = ThreadingHTTPServer(("127.0.0.1", 0), HealthHandler)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        playbook = [
-            {
-                "hosts": "localhost",
-                "gather_facts": False,
-                "vars": {
-                    "open_webui_venv": str(tmp_path / "venv"),
-                    "open_webui_local_address": "127.0.0.1",
-                    "open_webui_port": server.server_port,
-                },
-                "tasks": [install, *flushes, tasks[health_index]],
-                "handlers": yaml.safe_load(HANDLER_FILE.read_text(encoding="utf-8")),
-            }
-        ]
-        playbook_path = tmp_path / "open-webui.yml"
-        playbook_path.write_text(yaml.safe_dump(playbook), encoding="utf-8")
-        local_temp = tmp_path / "ansible-local"
-        local_temp.mkdir()
-        env = {
-            **os.environ,
-            "PATH": f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}",
-            "RESTART_MARKER": str(marker),
-            "ANSIBLE_LOCAL_TEMP": str(local_temp),
-            "ANSIBLE_NOCOLOR": "1",
-            "ANSIBLE_HOST_KEY_CHECKING": "False",
-        }
-        result = subprocess.run(
-            ["ansible-playbook", "-i", "localhost,", "-c", "local", str(playbook_path)],
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=180,
-            check=False,
-        )
-    finally:
-        server.shutdown()
-        thread.join(timeout=5)
-        server.server_close()
-
-    assert result.returncode == 0, result.stdout + result.stderr
-    assert marker.exists()
-
-

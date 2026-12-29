@@ -1,4 +1,4 @@
 ---
 bugfixes:
-  - dify_docker - Bound the live Weaviate backup wait.
-  - open_webui - Restart after package changes and keep sync tokens out of process arguments.
+  - open_webui - a new package version restarts the service before the health check.
+  - open_webui - the brain sync saves its state after the restart and passes tokens through a file descriptor.
