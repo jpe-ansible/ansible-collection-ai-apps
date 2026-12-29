@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.6](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.5...v0.8.6) (2026-12-29)
+
+
+### Bug Fixes
+
+* **galaxy:** ship only the files of the collection ([#77](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/77)) ([eebd621](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/eebd621faa67b76ab67627c8d575f0ea378336c7))
+
 ## [0.8.5](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.4...v0.8.5) (2026-12-29)
 
 
