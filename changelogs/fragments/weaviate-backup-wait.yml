@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - dify_docker - the wait for the Weaviate backup ends after 875 seconds at most.

@@ -89,14 +89,15 @@
     headers:
       Authorization: "Bearer {{ dify_docker_weaviate_api_key }}"
     status_code: 200
-    timeout: 30
+    timeout: 5
     use_proxy: false
   register: dify_docker_weaviate_backup_status
   until: >-
     dify_docker_weaviate_backup_status.json.status | default('')
     in ['SUCCESS', 'FAILED']
-  retries: 900
-  delay: 2
+  # At most 875 seconds: 59 requests of 5 seconds and 58 pauses.
+  retries: 58
+  delay: 10
   changed_when: false
   no_log: true
   when: dify_docker_weaviate_backup_module_available | bool
