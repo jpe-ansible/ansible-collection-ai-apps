@@ -26,7 +26,7 @@ def _create_task():
 
 def _store_task():
     return next(
-        task for task, _ in _tasks(_yaml(API_KEY_TASKS))
+        task for task, dummy in _tasks(_yaml(API_KEY_TASKS))
         if task.get("ansible.builtin.include_tasks") == "seed_agent_leaf.yml"
     )
 
@@ -35,7 +35,7 @@ def test_dataset_key_is_included_once_after_login_outside_the_agent_loop():
     includes = [
         (path, task)
         for path in sorted(TASKS.glob("*.yml"))
-        for task, _ in _tasks(_yaml(path))
+        for task, dummy in _tasks(_yaml(path))
         if task.get("ansible.builtin.include_tasks") == "ensure_dataset_api_key.yml"
     ]
     assert len(includes) == 1

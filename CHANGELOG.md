@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.5](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.4...v0.8.5) (2026-12-29)
+
+
+### Bug Fixes
+
+* **llamaindex:** embed all documents before the collection is replaced ([#74](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/74)) ([9c1776c](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/9c1776cb855d4aa61e0f3b4cf5c158bf3f0d6d80))
+
 ## [0.8.4](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.3...v0.8.4) (2026-12-28)
 
 

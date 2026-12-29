@@ -207,13 +207,13 @@ def test_exact_name_uniqueness_uses_apps_aggregated_from_all_pages():
 
     first_page = [{"id": "first", "name": "agent-app"}]
     duplicate_page = [{"id": "second", "name": "agent-app"}]
-    pages, all_apps, matches, uniqueness_passes, _ = check_pages(first_page, duplicate_page)
+    pages, all_apps, matches, uniqueness_passes, dummy = check_pages(first_page, duplicate_page)
     assert [page["json"]["has_more"] for page in pages] == [True, False]
     assert [app["id"] for app in all_apps] == ["first", "second"]
     assert [app["id"] for app in matches] == ["first", "second"]
     assert uniqueness_passes is False
 
-    _, _, matches, uniqueness_passes, found_passes = check_pages(
+    dummy, dummy, matches, uniqueness_passes, found_passes = check_pages(
         first_page, [{"id": "substring", "name": "agent-app-copy"}]
     )
     assert [app["id"] for app in matches] == ["first"]

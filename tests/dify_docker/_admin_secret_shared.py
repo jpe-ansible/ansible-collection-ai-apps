@@ -13,7 +13,9 @@ from ansible.template import Templar, trust_as_template
 
 from _defaults import DEFAULTS, load_defaults
 
-ROOT =Path(__file__).resolve().parents[2]
+__all__ = ("DEFAULTS",)
+
+ROOT = Path(__file__).resolve().parents[2]
 TASKS = ROOT / "roles/dify_docker/tasks/storage_and_secret.yml"
 GROUP_VARS = ROOT / "tests/dify_docker/fixtures/dify_group.yml"
 SEED_TASK = "Seed the Dify SECRET_KEY through the shared seed_generated task"
