@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.7](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.6...v0.8.7) (2026-12-29)
+
+
+### Bug Fixes
+
+* **dify_docker:** end the backup wait after 875 seconds ([#81](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/81)) ([e9b73b9](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/e9b73b9d6156b75bd3ed7252830d238025ccfb4c))
+* **open_webui:** restart after an upgrade and save the model after the restart ([#80](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/80)) ([49dfbaf](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/49dfbaf27a6a42fe35a799a0afe9059b85bf8893))
+
 ## [0.8.6](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.5...v0.8.6) (2026-12-29)
 
 
