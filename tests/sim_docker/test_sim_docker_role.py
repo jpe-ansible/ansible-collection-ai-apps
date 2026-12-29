@@ -51,7 +51,7 @@ def _context(**overrides: str) -> dict:
     context.update(RUNTIME_VALUES)
     context.update(overrides)
     env = jinja2.Environment(undefined=jinja2.StrictUndefined)
-    for _ in range(4):
+    for dummy in range(4):
         for key, value in list(context.items()):
             if key not in RUNTIME_VALUES and isinstance(value, str) and "{{" in value:
                 context[key] = env.from_string(value).render(**context)
