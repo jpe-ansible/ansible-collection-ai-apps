@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - dify_docker - Bound the live Weaviate backup wait.
+  - open_webui - Restart after package changes and keep sync tokens out of process arguments.

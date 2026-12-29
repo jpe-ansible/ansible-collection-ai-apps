@@ -83,23 +83,31 @@
   when: dify_docker_weaviate_backup_module_available | bool
 
 - name: Wait for the Weaviate filesystem backup to finish
-  ansible.builtin.uri:
-    url: "{{ dify_docker_weaviate_backup_api_url }}/{{ dify_docker_weaviate_backup_id }}"
-    method: GET
-    headers:
-      Authorization: "Bearer {{ dify_docker_weaviate_api_key }}"
-    status_code: 200
-    timeout: 30
-    use_proxy: false
-  register: dify_docker_weaviate_backup_status
-  until: >-
-    dify_docker_weaviate_backup_status.json.status | default('')
-    in ['SUCCESS', 'FAILED']
-  retries: 900
-  delay: 2
-  changed_when: false
-  no_log: true
   when: dify_docker_weaviate_backup_module_available | bool
+  block:
+    - name: Read the Weaviate filesystem backup status
+      ansible.builtin.uri:
+        url: "{{ dify_docker_weaviate_backup_api_url }}/{{ dify_docker_weaviate_backup_id }}"
+        method: GET
+        headers:
+          Authorization: "Bearer {{ dify_docker_weaviate_api_key }}"
+        status_code: 200
+        timeout: 30
+        use_proxy: false
+      register: dify_docker_weaviate_backup_status
+      until: >-
+        dify_docker_weaviate_backup_status.json.status | default('')
+        in ['SUCCESS', 'FAILED']
+      retries: 20
+      delay: 2
+      changed_when: false
+      no_log: true
+  rescue:
+    - name: Stop when the Weaviate filesystem backup does not finish
+      ansible.builtin.fail:
+        msg: >-
+          The Weaviate filesystem backup did not reach a terminal state within
+          the retry limit, so the Dify upgrade backup is unfinished.
 
 - name: Require a successful Weaviate filesystem backup
   ansible.builtin.assert:
