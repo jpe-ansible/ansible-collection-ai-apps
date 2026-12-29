@@ -10,8 +10,7 @@ from _defaults import load_defaults
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_TASKS = ROOT / "roles/dify_docker/tasks/config_and_deploy.yml"
 ROOT_READ_TASK = "Read Docker's data root directory"
-MOUNTS_TASK = "Resolve free bytes on the filesystem holding Docker's data root"
-DF_READ_TASK = "Read free bytes on the Docker data filesystem when mount facts are absent"
+DF_READ_TASK = "Read free bytes on the Docker data filesystem"
 ASSERT_TASK = "Require room for a full second Dify image set on the Docker data filesystem"
 PULL_TASK = "Pull Dify images before any container is recreated"
 DEPLOY_TASK = "Deploy Dify via docker compose"
@@ -63,13 +62,11 @@ def test_free_bytes_resolution_reads_docker_root_before_the_assert():
     assert ".DockerRootDir" in argv[3]
     assert root_read["changed_when"] is False
 
-    from_mounts = tasks[names.index(MOUNTS_TASK)]
-    assert "ansible_mounts" in str(from_mounts["ansible.builtin.set_fact"])
-    assert from_mounts["when"] == "ansible_mounts is defined"
-
     df_read = tasks[names.index(DF_READ_TASK)]
     assert df_read["ansible.builtin.command"]["argv"][1:3] == ["-B1", "--output=avail"]
-    assert df_read["when"] == "ansible_mounts is not defined"
+    # Mount facts leave out ZFS datasets, so df is read on every host.
+    assert "when" not in df_read
+    assert "ansible_mounts" not in CONFIG_TASKS.read_text(encoding="utf-8")
 
 
 def test_default_free_bytes_floor_is_30_gib():
