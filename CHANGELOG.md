@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.8](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.7...v0.8.8) (2026-12-29)
+
+
+### Bug Fixes
+
+* **dify_docker:** read free space with df on every host ([#86](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/86)) ([36db5b6](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/36db5b6e17bd6c530be911313dee8cf241caa4fc))
+
 ## [0.8.7](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.6...v0.8.7) (2026-12-29)
 
 
