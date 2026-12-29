@@ -1,4 +1,4 @@
-"""Both seed calls run on the controller, unprivileged, with the converge writer token."""
+"""Both seed calls run unprivileged on the controller, with the converge writer token."""
 
 from pathlib import Path
 
@@ -33,3 +33,11 @@ def test_seed_calls_use_the_converge_writer_without_become(name: str) -> None:
         assert call["vars"]["openbao_secrets_seed_expected_writer_policy"] == "ansible-converge"
         assert call["vars"]["openbao_secrets_seed_revoke_token"] is False
     assert "BAO_TOKEN" not in text
+
+
+def test_the_shared_secrets_are_stored_under_the_role_path() -> None:
+    defaults = yaml.safe_load((TASKS.parent / "defaults/main/00-stack.yml").read_text(encoding="utf-8"))
+    call, = _seed_calls(yaml.safe_load((TASKS / "storage_and_secret.yml").read_text(encoding="utf-8")), {})
+
+    assert defaults["dify_docker_openbao_path"] == "ai/dify"
+    assert call["vars"]["openbao_secrets_seed_path"] == "{{ dify_docker_openbao_path }}"
