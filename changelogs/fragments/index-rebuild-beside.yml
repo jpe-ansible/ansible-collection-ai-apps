@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - llamaindex - Embed all documents before the collection is replaced.
