@@ -10,20 +10,22 @@ license:
   - Apache-2.0
 # Exact versions are pinned in requirements.yml, which Renovate maintains.
 dependencies:
-  ansible.utils: "*"
-  community.docker: "*"
-  community.hashi_vault: "*"
-  dryvist.homelab: "*"
-  jacobpevans.llm_router: "*"
-  jacobpevans.platform: "*"
+  ansible.utils: ">=6.1.1"
+  community.docker: ">=5.4.2"
+  community.hashi_vault: ">=7.1.0"
+  dryvist.homelab: ">=5.118.2"
+  jacobpevans.llm_router: ">=0.19.1"
+  jacobpevans.platform: ">=0.25.2"
 tags:
-  - ansible
   - infrastructure
 repository: https://github.com/jpe-ansible/ansible-collection-ai-apps
 issues: https://github.com/jpe-ansible/ansible-collection-ai-apps/issues
 build_ignore:
   - "*.tar.gz"
   - .DS_Store
+  - .gitignore
+  - VERSION
+  - requirements*
   - .token-limits.yaml
   - .gitleaksignore
   - .worktrees
