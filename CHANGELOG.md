@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.9](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.8...v0.8.9) (2026-12-30)
+
+
+### Bug Fixes
+
+* **langgraph:** update the chat UI base image ([#89](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/89)) ([3211741](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/3211741ce751bd4bbe39d56097be74b91cd67ac4))
+
 ## [0.8.8](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.7...v0.8.8) (2026-12-29)
 
 
