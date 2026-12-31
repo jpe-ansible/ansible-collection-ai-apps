@@ -1,6 +1,5 @@
 ---
-# Shared by ensure_agent_app_api_key.yml and publish_agent_mcp.yml: resolves
-# the Dify app id for dify_docker_dsl_name through the paged exact-name app
+# Used by publish_agent_mcp.yml: resolves the Dify app id for dify_docker_dsl_name through the paged exact-name app
 # lookup and sets dify_docker_agent_app_id.
 - name: Initialize the accumulated Dify app list
   ansible.builtin.set_fact:

@@ -76,8 +76,8 @@ OpenBao leaf instead of the inventory, and the checks and the apply run unchange
 `dify_docker_agent_app_variables` shape, and `tool_providers_json`, a JSON object in the
 `dify_docker_agent_tool_providers` shape. Both are required. An absent, empty, invalid or mistyped
 field fails the app before its import. The failure names the app and both fields, never a value. An
-app whose inventory also declares entries fails. The leaf is read in check mode too. It also holds the
-app's API key, so every task that reads it is `no_log`.
+app whose inventory also declares entries fails. The leaf is read in check mode too. Its
+values may be secret, so every task that reads it is `no_log`.
 
 Placeholders only:
 

@@ -4,7 +4,7 @@
 # dify_docker_agent_app_config_from_leaf is true. The leaf's variables_json and
 # tool_providers_json fields become this app's entries, and every check that runs on
 # inventory entries runs on them. The read happens in check mode too. Every task here is
-# no_log: the leaf also holds the app API key. Failures name the app and the field only.
+# no_log: the leaf may hold secrets. Failures name the app and the field only.
 # =============================================================================
 
 - name: Read the per-app leaf that holds the declared config

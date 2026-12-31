@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.9...v0.9.0) (2026-12-31)
+
+
+### Features
+
+* **dify_docker:** make no API key per catalog app ([#92](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/92)) ([1d9c892](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/1d9c8929657defd82ffcf4f32bcdc0b57597646f))
+
 ## [0.8.9](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.8...v0.8.9) (2026-12-30)
 
 

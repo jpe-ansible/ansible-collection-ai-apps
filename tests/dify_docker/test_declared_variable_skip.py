@@ -10,7 +10,6 @@ RECORD = "Record the app skipped by this run"
 RESET = "Reset the per-app import skip decision"
 RECONCILE = "Reconcile the catalog app and publish its workflow"
 PUBLISH_RECORD = "Record the published catalog app version"
-API_KEY = "Ensure the agent app API key is stored in OpenBao"
 ACCUMULATOR = "Reset the catalog apps skipped for undeclared variables"
 PREVIEW = "Report the declared variables a live run would set, by name only"
 WIRING = TASKS / "wire_rotation_webhooks.yml"
@@ -75,7 +74,7 @@ def test_an_import_all_run_skips_an_undeclared_app_and_still_imports_the_next_ap
     assert names.index(RESET) < names.index(RESOLVE) < names.index(RECONCILE)
     reset = _task(one, RESET)["ansible.builtin.set_fact"]["dify_docker_dsl_skip_import"]
     assert reset is False
-    for gated in (RECONCILE, PUBLISH_RECORD, API_KEY):
+    for gated in (RECONCILE, PUBLISH_RECORD):
         assert "not dify_docker_dsl_skip_import | bool" in _task(one, gated)["when"], gated
 
     assert _decides([], ["EXAMPLE_TOKEN"]) is True

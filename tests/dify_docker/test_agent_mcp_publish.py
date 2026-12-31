@@ -163,7 +163,7 @@ def test_the_url_is_written_through_the_shared_seed_task_into_the_leaf():
     assert seed_task["no_log"] is True
 
 
-def test_the_leaf_read_matches_the_agent_app_api_key_read():
+def test_the_shared_leaf_read_uses_the_converge_token():
     read = next(
         task for task in _yaml(READ) if "community.hashi_vault.vault_kv2_get" in task
     )["community.hashi_vault.vault_kv2_get"]
@@ -299,11 +299,7 @@ def test_callers_share_the_helpers_and_mcp_access_log_is_off():
     task_dir = ROOT / "roles/dify_docker/tasks"
     helpers = ("resolve_agent_app_id.yml", "read_agent_leaf.yml", "seed_agent_leaf.yml")
 
-    for caller in ("ensure_agent_app_api_key.yml", "publish_agent_mcp.yml"):
-        tasks = _yaml(task_dir / caller)
-        includes = set(_includes(tasks))
-        for helper in helpers:
-            assert helper in includes, (caller, helper)
+    assert set(helpers) <= set(_includes(_yaml(task_dir / "publish_agent_mcp.yml")))
 
     dataset_includes = set(_includes(_yaml(task_dir / "ensure_dataset_api_key.yml")))
     assert {"read_agent_leaf.yml", "seed_agent_leaf.yml"} <= dataset_includes

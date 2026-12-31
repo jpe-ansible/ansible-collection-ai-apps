@@ -59,7 +59,6 @@ def test_changed_workflow_is_published_after_successful_import_and_failure_is_fa
         "Load the app record after publishing"
     ]
     record_index, record_task = tasks_by_name["Record the catalog hash after publishing the workflow"]
-    key_index, key_task = tasks_by_name["Ensure the agent app API key is stored in OpenBao"]
 
     assert import_task["failed_when"] != "false"
     assert "completed" in import_task["failed_when"]
@@ -72,7 +71,6 @@ def test_changed_workflow_is_published_after_successful_import_and_failure_is_fa
         "dify_docker_dsl_imported_app_id"
     ]
     assert publish_index > app_id_index
-    assert publish_index < key_index
     assert publish_task["ansible.builtin.uri"]["url"] == (
         "{{ dify_docker_console_api_base }}/apps/{{ dify_docker_dsl_imported_app_id }}"
         "/workflows/publish"
@@ -90,7 +88,6 @@ def test_changed_workflow_is_published_after_successful_import_and_failure_is_fa
     assert metadata_task["ansible.builtin.uri"]["method"] == "GET"
     assert metadata_task["no_log"] is True
     assert record_index > publish_index
-    assert record_index < key_index
     assert record_task["ansible.builtin.uri"]["url"] == (
         "{{ dify_docker_console_api_base }}/apps/{{ dify_docker_dsl_imported_app_id }}"
     )
@@ -129,9 +126,6 @@ def test_changed_workflow_is_published_after_successful_import_and_failure_is_fa
         "use_icon_as_answer_icon": True,
         "max_active_requests": 10,
     }
-    assert any(
-        "not (dify_docker_dsl_import_needed | bool)" in condition for condition in key_task["when"]
-    )
 
     import_failure = environment.from_string("{{ " + import_task["failed_when"] + " }}")
     confirm_failure = environment.from_string("{{ " + confirm_task["failed_when"] + " }}")
