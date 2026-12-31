@@ -75,7 +75,6 @@ BASELINE = [
     "Load the app record after publishing",
     "Record the catalog hash after publishing the workflow",
     "Agent DSL import result",
-    "Ensure the agent app API key is stored in OpenBao",
 ]
 
 

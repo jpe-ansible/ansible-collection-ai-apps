@@ -1,6 +1,6 @@
 ---
-# Shared by ensure_agent_app_api_key.yml, ensure_dataset_api_key.yml and
-# publish_agent_mcp.yml: seeds one OpenBao leaf through the shared
+# Shared by ensure_dataset_api_key.yml and publish_agent_mcp.yml: seeds one
+# OpenBao leaf through the shared
 # dryvist.homelab.openbao_secrets seed_generated task and reads the leaf back
 # when that fails. Callers pass the leaf path
 # (dify_docker_agent_leaf_seed_path), the field list
