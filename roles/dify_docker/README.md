@@ -199,7 +199,7 @@ The Tier2 rotation webhook wiring is documented in
 `dify_docker_publish_agent_mcp` (default `false`) publishes every catalog
 agent app as its native Dify MCP server after the DSL import, and stores each
 server's URL at `dify_docker_agent_mcp_path`. The app id is resolved through
-the same paged exact-name lookup as the API keys, the console MCP server is
+a paged exact-name lookup, the console MCP server is
 created only when the app has none, and a server Dify reports as not `active`
 is activated. The stored `url` is written through the shared `openbao_secrets`
 seed task only when it is missing or differs, so an unchanged app costs no

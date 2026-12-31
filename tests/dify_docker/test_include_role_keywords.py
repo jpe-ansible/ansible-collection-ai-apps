@@ -29,10 +29,10 @@ def test_no_include_role_task_sets_connection():
     assert not offenders, offenders
 
 
-def test_agent_app_api_key_seed_runs_on_the_controller():
-    caller_tasks = list(_tasks(yaml.safe_load((TASKS / "ensure_agent_app_api_key.yml").read_text(encoding="utf-8"))))
+def test_dataset_api_key_seed_runs_on_the_controller():
+    caller_tasks = list(_tasks(yaml.safe_load((TASKS / "ensure_dataset_api_key.yml").read_text(encoding="utf-8"))))
     caller = next(
-        task for task in caller_tasks if task.get("name", "").startswith("Store the Dify agent app API key through")
+        task for task in caller_tasks if task.get("name", "").startswith("Store the Dify dataset API key through")
     )
     assert caller["ansible.builtin.include_tasks"] == "seed_agent_leaf.yml"
 
