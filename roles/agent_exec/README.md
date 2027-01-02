@@ -4,8 +4,7 @@ The role provisions a Python runtime and systemd service for a user-managed
 CrewAI or LangChain entry point. It installs OpenTelemetry instrumentation and
 configures large and light model endpoints supplied by the caller.
 
-The light model name is derived from the router model registry. The caller must
-provide all three endpoints and an API key:
+The caller must provide all three endpoints and an API key:
 
 | Variable | Description |
 | --- | --- |
