@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.2](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.9.1...v0.9.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **agent_exec:** name the light model by the router's alias ([#98](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/98)) ([772b5ec](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/772b5ec43fa81a572f8e23085c47b98c099b72dd))
+
 ## [0.9.1](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.9.0...v0.9.1) (2027-01-02)
 
 
