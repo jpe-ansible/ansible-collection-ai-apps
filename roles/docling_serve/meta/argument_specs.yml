@@ -9,7 +9,7 @@ argument_specs:
       docling_serve_image:
         description: Pinned docling-serve image reference.
         type: str
-        default: quay.io/docling-project/docling-serve:v1.38.1
+        default: quay.io/docling-project/docling-serve-cpu:v1.38.1
       docling_serve_container_name:
         description: Container name used by Docker Compose.
         type: str
