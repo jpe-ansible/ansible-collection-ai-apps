@@ -11,8 +11,6 @@
     agent_exec_api_key: test-agent-key
     agent_exec_model_large_base_url: https://large.example.test/v1
     agent_exec_model_light_base_url: https://light.example.test/v1
-    llm_router_light_models:
-      - client_model_id: test-light
     _service_template: >-
       {{ playbook_dir }}/../../roles/agent_exec/templates/agent-exec.service.j2
     _bootstrap_template: >-
@@ -30,5 +28,6 @@
           - "'Environment=OTEL_EXPORTER_OTLP_ENDPOINT=https://otel.example.test' in _service"
           - "'Environment=AGENT_EXEC_MODEL_LARGE_BASE_URL=https://large.example.test/v1' in _service"
           - "'Environment=AGENT_EXEC_MODEL_LIGHT_BASE_URL=https://light.example.test/v1' in _service"
+          - "'Environment=AGENT_EXEC_MODEL_LIGHT=openai/small' in _service"
           - "'test-agent-key' not in _service"
           - "'OTLPSpanExporter(endpoint=\"https://otel.example.test/v1/traces\")' in _bootstrap"

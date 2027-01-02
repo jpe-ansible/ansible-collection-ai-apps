@@ -16,12 +16,6 @@
       supplied before the agent service can be configured.
     quiet: true
 
-- name: Load the fabric model registry
-  ansible.builtin.include_role:
-    name: jacobpevans.llm_router.llm_router
-    tasks_from: registry.yml
-    public: true
-
 - name: Install the Python runtime and git
   ansible.builtin.apt:
     name:
