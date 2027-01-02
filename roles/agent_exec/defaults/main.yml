@@ -30,8 +30,4 @@ agent_exec_pip_packages:
 # fails. Endpoint URLs are required inputs supplied by the caller.
 agent_exec_interval_seconds: 900
 agent_exec_model_large: "openai/default"
-# Derived from the router's light model registry, which the role loads after Ansible
-# checks the argument spec. So the spec has no entry for it.
-agent_exec_model_light: >-
-  openai/{{ (llm_router_light_models | rejectattr('embedding', 'defined')
-             | first).client_model_id }}
+agent_exec_model_light: "openai/small"
