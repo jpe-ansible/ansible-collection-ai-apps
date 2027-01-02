@@ -15,7 +15,8 @@ agent_exec_service: agent-exec
 # and otel_bootstrap.py.j2 aliases around it — an unpinned resolve could
 # reintroduce an ImportError crash-loop if a future release renames it again.
 agent_exec_pip_packages:
-  - crewai
+  # The router's model names need the LiteLLM provider of CrewAI.
+  - crewai[litellm]
   - crewai-tools
   - langchain
   - opentelemetry-api
@@ -29,7 +30,8 @@ agent_exec_pip_packages:
 # fails. Endpoint URLs are required inputs supplied by the caller.
 agent_exec_interval_seconds: 900
 agent_exec_model_large: "openai/default"
-# Derived from the router's light model registry.
+# Derived from the router's light model registry, which the role loads after Ansible
+# checks the argument spec. So the spec has no entry for it.
 agent_exec_model_light: >-
   openai/{{ (llm_router_light_models | rejectattr('embedding', 'defined')
              | first).client_model_id }}
