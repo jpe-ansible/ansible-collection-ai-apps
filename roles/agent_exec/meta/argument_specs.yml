@@ -45,12 +45,6 @@ argument_specs:
         description: Model identifier for the large tier.
         type: str
         default: openai/default
-      agent_exec_model_light:
-        description: Model identifier derived from the router light tier.
-        type: str
-        default: >-
-          openai/{{ (llm_router_light_models | rejectattr('embedding', 'defined')
-                     | first).client_model_id }}
       agent_exec_api_key:
         description: OpenAI-compatible API key supplied to both model clients.
         type: str

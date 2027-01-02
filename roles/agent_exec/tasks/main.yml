@@ -63,6 +63,7 @@
     virtualenv: "{{ agent_exec_venv }}"
     virtualenv_command: python3 -m venv
   when: not ansible_check_mode
+  notify: Restart agent-exec
 
 - name: Deploy the OpenLLMetry tracing bootstrap
   ansible.builtin.template:
