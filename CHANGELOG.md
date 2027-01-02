@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.9.0...v0.9.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **agent_exec:** reach both model tiers through the router ([#95](https://github.com/jpe-ansible/ansible-collection-ai-apps/issues/95)) ([0cf8bc0](https://github.com/jpe-ansible/ansible-collection-ai-apps/commit/0cf8bc09d8280cb347dc31b507aba76fccedd150))
+
 ## [0.9.0](https://github.com/jpe-ansible/ansible-collection-ai-apps/compare/v0.8.9...v0.9.0) (2026-12-31)
 
 
